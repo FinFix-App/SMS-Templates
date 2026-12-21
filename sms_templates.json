@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "version": "2026-12-21T23:41:22",
+  "version": "2026-12-22T00:12:53",
   "cardTypes": [],
   "smsCurrencies": [
     {
@@ -3084,6 +3084,57 @@
       ]
     },
     {
+      "bankName": "РосЕвроБанк",
+      "senderNumbers": [
+        "RosEvroBank"
+      ],
+      "dateFormats": [
+        "dd.MM.yy"
+      ],
+      "smsPatterns": [
+        {
+          "comment": "Оплата",
+          "operationType": "expenditure",
+          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>OPLATA)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sMESTO (?<SELLER>.*)\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+        },
+        {
+          "comment": "Покупка",
+          "operationType": "expenditure",
+          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>ПОКУПКА)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\sБАЛАНС:\\s*(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+        },
+        {
+          "comment": "Пополнение",
+          "operationType": "income",
+          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>POPOLNENIE)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+        },
+        {
+          "comment": "Пополнение рус",
+          "operationType": "income",
+          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>ПОПОЛНЕНИЕ)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+        },
+        {
+          "comment": "Выдача наличных",
+          "operationType": "to_cash",
+          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\sVYDACHA NALICHNYH\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+        },
+        {
+          "comment": "Выдача наличных рус",
+          "operationType": "to_cash",
+          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\sВЫДАЧА\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+        },
+        {
+          "comment": "Списание комиссии",
+          "operationType": "expenditure",
+          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>SPISANIE KOMISSII)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+        },
+        {
+          "comment": "Списание комиссии рус",
+          "operationType": "expenditure",
+          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>СПИСАНИЕ КОМИССИИ)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+        }
+      ]
+    },
+    {
       "bankName": "Росбанк",
       "senderNumbers": [
         "Rosbank"
@@ -3300,57 +3351,6 @@
           "comment": "Покупка через СБП",
           "operationType": "expenditure",
           "regexp": "\\*(?<CARD_CODE>\\d{4,5}) Покупка (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. СБП Оплата через (?<SELLER>.*)\\. Успешно. Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})\\."
-        }
-      ]
-    },
-    {
-      "bankName": "РосЕвроБанк",
-      "senderNumbers": [
-        "RosEvroBank"
-      ],
-      "dateFormats": [
-        "dd.MM.yy"
-      ],
-      "smsPatterns": [
-        {
-          "comment": "Оплата",
-          "operationType": "expenditure",
-          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>OPLATA)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sMESTO (?<SELLER>.*)\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
-        },
-        {
-          "comment": "Покупка",
-          "operationType": "expenditure",
-          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>ПОКУПКА)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\sБАЛАНС:\\s*(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
-        },
-        {
-          "comment": "Пополнение",
-          "operationType": "income",
-          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>POPOLNENIE)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
-        },
-        {
-          "comment": "Пополнение рус",
-          "operationType": "income",
-          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>ПОПОЛНЕНИЕ)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
-        },
-        {
-          "comment": "Выдача наличных",
-          "operationType": "to_cash",
-          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\sVYDACHA NALICHNYH\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
-        },
-        {
-          "comment": "Выдача наличных рус",
-          "operationType": "to_cash",
-          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\sВЫДАЧА\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
-        },
-        {
-          "comment": "Списание комиссии",
-          "operationType": "expenditure",
-          "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>SPISANIE KOMISSII)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
-        },
-        {
-          "comment": "Списание комиссии рус",
-          "operationType": "expenditure",
-          "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>СПИСАНИЕ КОМИССИИ)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
         }
       ]
     },
@@ -3881,22 +3881,6 @@
       ]
     },
     {
-      "bankName": "Touch Bank",
-      "senderNumbers": [
-        "Touch Bank"
-      ],
-      "dateFormats": [
-        "dd.MM.yyyy"
-      ],
-      "smsPatterns": [
-        {
-          "comment": "Покупка",
-          "operationType": "expenditure",
-          "regexp": "Pokupka. Karta \\*?(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{2})?)\\s?(?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. (?<DATE>[\\d\\.]+),? (?<TIME>[\\d:]+)\\. Dostupno (?<BALANCE>-?\\d+(\\.\\d{2})?)\\s?(?<BALANCE_CURRENCY>\\D{3}).*"
-        }
-      ]
-    },
-    {
       "bankName": "Тинькофф Банк",
       "senderNumbers": [
         "T-Bank",
@@ -4217,6 +4201,22 @@
           "comment": "Отмена, счет карты.",
           "operationType": "money_back",
           "regexp": "(?<NOTES>Отмена)\\,\\sсчет\\sкарты\\s\\*(?<CARD_CODE>\\d{4})\\.\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})\\.\\s(?<SELLER>.*)\\.\\s(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*"
+        }
+      ]
+    },
+    {
+      "bankName": "Touch Bank",
+      "senderNumbers": [
+        "Touch Bank"
+      ],
+      "dateFormats": [
+        "dd.MM.yyyy"
+      ],
+      "smsPatterns": [
+        {
+          "comment": "Покупка",
+          "operationType": "expenditure",
+          "regexp": "Pokupka. Karta \\*?(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{2})?)\\s?(?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. (?<DATE>[\\d\\.]+),? (?<TIME>[\\d:]+)\\. Dostupno (?<BALANCE>-?\\d+(\\.\\d{2})?)\\s?(?<BALANCE_CURRENCY>\\D{3}).*"
         }
       ]
     },
