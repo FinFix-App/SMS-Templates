@@ -1,0 +1,27 @@
+{
+  "bankName": "Карта Совесть",
+  "senderNumbers": [
+    "SOVEST"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "(Уважаемый клиент! )?По [вВ]ашей карте Совесть \\d{4}\\*{3,4}(?<CARD_CODE>\\d{4}) произошло пополнение в размере\\s+(?<VALUE>\\d+.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\."
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(Уважаемый клиент! )?По [вВ]ашей карте Совесть \\d{4}\\*{3,4}(?<CARD_CODE>\\d{4})\\s+совершена покупка на\\s+(?<VALUE>\\d+.\\d{2})\\s?(?<VALUE_CURRENCY>\\D{3})\\. Доступный остаток\\s+(?<BALANCE>\\d+.\\d{2})\\s?(?<BALANCE_CURRENCY>\\D{3});\\s+(?<DATE>[\\d\\.]+);\\s+(?<TIME>[\\d\\:]+)\\.\\s+(?<SELLER>.*)"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(Покупка по карте Совесть|Pokupka po karte Sovest) \\d{4}\\*{3,4}(?<CARD_CODE>\\d{4})\\s+(на|na)\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>\\D{3})\\. (Доступный остаток|Ostatok)\\s+(?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>\\D{3});\\s+(?<DATE>[\\d\\.]+);\\s+(?<TIME>[\\d\\:]+)\\.\\s+(?<SELLER>.*)"
+    }
+  ],
+  "tests": []
+}

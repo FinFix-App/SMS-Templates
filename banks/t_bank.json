@@ -1,0 +1,338 @@
+{
+  "bankName": "Тинькофф Банк",
+  "senderNumbers": [
+    "T-Bank",
+    "Tinkoff",
+    "T-Business",
+    "com.idamob.tinkoff.android"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy",
+    "dd.MM"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Платёж с датой",
+      "operationType": "expenditure",
+      "regexp": "Платеж\\.\\s+Счет\\s+RUB\\.\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\.\\s+(?<SELLER>.*)\\.\\s+(?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\s+Баланс\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Покупка/платеж",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Pokupka|Platezh|Perevod na kartu|Regulyarnaya pokupka)\\. Karta \\*(?<CARD_CODE>\\d{4})\\. (Summa )?(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Покупка Push",
+      "operationType": "expenditure",
+      "regexp": "Покупка. Карта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. ((?<SELLER>.*)\\.) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Доступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка/платеж/Операция рус",
+      "operationType": "expenditure",
+      "regexp": "(Покупка|Платеж|Операция)( (?<DATE>[\\d\\.]+))?. Карта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. (Доступно|Баланс) (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Перевод рус",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\. Карта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.(\\s(?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+)\\.)? (Доступно|Баланс) (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Popolnenie\\. Karta \\*(?<CARD_CODE>\\d{4})\\. (Summa )?(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.(?<NOTES>.*?)\\.? (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Пополнение рус",
+      "operationType": "income",
+      "regexp": "Пополнение[\\.\\,] [Кк]арта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. ((?<NOTES>.*)\\. )?(Доступно|Баланс) (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение накопит",
+      "operationType": "income",
+      "regexp": "Пополнение. Накоп. счет. (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.(?<NOTES>.*?)\\.? Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})",
+      "fixedCardCode": "TINKOFF-N"
+    },
+    {
+      "comment": "Пополнение от клиента Тинькофф Банка",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Popolnenie ot klienta Tinkoff Banka)\\. Karta \\*(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\..*(?<DATE>[\\d\\.]{10}) (?<TIME>[\\d\\:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Покупка 2",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Pokupka) za (?<DATE>[\\d\\.]+)\\. Karta \\*(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Регулярная операция",
+      "operationType": "expenditure",
+      "regexp": "Vypolnena regulyarnaya operatsiya: (?<SELLER>.*), (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Проценты по вкладу",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Vyplata protsentov po vkladu) [\\d]*(?<CARD_CODE>\\d{4})\\. Protsenty v razmere (?<VALUE>\\d+(,\\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) prichisleny k summe vklada\\. Balans: (?<BALANCE>-?\\d+(,\\d{3})*\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Snyatie nalichnyh. Karta \\*(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES>.*)\\. (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Снятие наличных рус",
+      "operationType": "to_cash",
+      "regexp": "Снятие. Карта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES>.*)\\. Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Внутренний перевод",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Vnutrenniy perevod klientu Tinkoff Banka|Vnutrenniy perevod sebe)\\. Karta \\*(?<CARD_CODE>\\d{4})\\. (Summa )?(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\..*\\. (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Внешний перевод в другой банк, в бюджет",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Vneshniy perevod. Drugoy bank|Perevod v byudzhet|Jur. perevod)\\. Karta \\*(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\..*\\. (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Проценты и cashback",
+      "operationType": "income",
+      "regexp": "Выписка от [\\d\\.]+ по карте \\*(?<CARD_CODE>\\d{4})\\. (?<NOTES>Начислено процентов): (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}|\\D)\\. (?<NOTES2>Cashback): (?<VALUE2>\\d+(\\.\\d{1,2})?) .*Баланс на [\\d\\.]+: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}|\\D)\\..*"
+    },
+    {
+      "comment": "Проценты и cashback коротко",
+      "operationType": "income",
+      "regexp": "По карте \\*(?<CARD_CODE>\\d{4}) (?<NOTES>начислено процентов) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}|\\D)\\. (?<NOTES2>Cashback): (?<VALUE2>\\d+(\\.\\d{1,2})?).*"
+    },
+    {
+      "comment": "Protsentov и cashback",
+      "operationType": "income",
+      "regexp": "Vypiska ot [\\d\\.]+ po karte \\*(?<CARD_CODE>\\d{4})\\. (?<NOTES>Nachisleno protsentov): (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}|\\D)\\. (?<NOTES2>Cashback): (?<VALUE2>\\d+(\\.\\d{1,2})?) .*Balans na [\\d\\.]+: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}|\\D)\\..*"
+    },
+    {
+      "comment": "Koshelek. Spisano",
+      "operationType": "expenditure",
+      "regexp": "Koshelek. (?<NOTES>Spisano) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\..*",
+      "fixedCardCode": "TINKOFF-K"
+    },
+    {
+      "comment": "Покупка. Кошелек. Бесконтактная оплата",
+      "operationType": "expenditure",
+      "regexp": "Покупка. Кошелек. (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})",
+      "fixedCardCode": "TINKOFF-K"
+    },
+    {
+      "comment": "Возврат средств, отмена покупки (US)",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Vozvrat sredstv|Chastichnaya otmena pokupki|Otmena pokupki)\\. Karta \\*(?<CARD_CODE>\\d{4})\\. (Summa )?(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. ((?<SELLER>.*)\\. )?(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno(( s uchetom rashodnogo limita)?|.*Balans\\:)+ (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. (www\\.)?[tT]inkoff.ru"
+    },
+    {
+      "comment": "Возврат рус",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Отмена|Возврат)\\. Карта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.( (?<SELLER>[^\\d].*)\\.)?( (?<DATE>[\\d\\.]+)? (?<TIME>[\\d\\:]+)\\.)? (Баланс|Доступно) (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Возмещение",
+      "operationType": "income",
+      "regexp": "(?<NOTES>.*возмещ.*): (?<VALUE>\\d+(,\\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.",
+      "fixedCardCode": "TINKOFF-BUSINESS"
+    },
+    {
+      "comment": "Проценты и кэшбэк",
+      "operationType": "income",
+      "regexp": "По счету RUB (?<NOTES>начислено процентов) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES2>Cashback): (?<VALUE2>\\d+(\\.\\d{1,2})?)\\s.*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Покупка. Бесконтактная",
+      "operationType": "expenditure",
+      "regexp": "Покупка. (?<NOTES>Бесконтактная оплата)\\. (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Проценты и кэшбэк 2",
+      "operationType": "income",
+      "regexp": "Выписка от.* по счету RUB\\. (?<NOTES>Начислено процентов)\\: (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES2>Cashback)\\: (?<VALUE2>\\d+(\\.\\d{1,2})?).* (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Пополнение с наличных через банкомат",
+      "operationType": "from_cash",
+      "regexp": "Пополнение[\\,\\.]\\s+[Сс]чет\\s+RUB\\.\\s+(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\.\\s+Банкомат\\.\\s+((?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.\\s+)?Доступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Платёж/Оплата СБП счёт RUB",
+      "operationType": "expenditure",
+      "regexp": "(Платеж\\.)?(Оплата СБП\\,)?\\s+[Сс]чет(\\p{Cf})?\\s+RUB\\.\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\.\\s+(?<SELLER>.*)\\.\\s+(Баланс|Доступно)\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Исполнен платеж",
+      "operationType": "expenditure",
+      "regexp": "Исполнен платеж (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\, (?<SELLER>.*)\\.",
+      "fixedCardCode": "TINKOFF-BUSINESS"
+    },
+    {
+      "comment": "Выплата процентов USD",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Выплата процентов на вклад): (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>USD)\\. Баланс: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>USD)\\..*",
+      "fixedCardCode": "TINKOFF-USD"
+    },
+    {
+      "comment": "Пополнение счёта RUB",
+      "operationType": "income",
+      "regexp": "Пополнение[\\.\\,]\\s+[Сс]чет\\s+RUB\\.\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\.(\\s+(?<NOTES>[^\\.]*)\\.)?(\\s+(?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.)?\\s+Доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Перевод частнику",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\.\\s+Счет\\s+RUB\\.\\s+(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\.\\s+(?<NOTES>.*\\.)\\s+(?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.\\s+Баланс\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Перевод",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\.\\s+Счет(\\p{Cf}|)\\s+RUB\\.\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\.\\s+((?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.\\s+|(?<NOTES>.*)\\.\\s+|)Баланс\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Оплата через СПБ",
+      "operationType": "expenditure",
+      "regexp": "Оплата\\s(?<NOTES>через\\sСБП)\\sна[\\W\\s](?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\W\\s](?<VALUE_CURRENCY>\\D{1})\\,[\\W\\s].*\\s+Доступно (?<BALANCE>\\d*([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\W\\s](?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Выплата процентов RUB",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Выплата процентов на вклад): (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>RUB)\\. Баланс: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>RUB)\\..*",
+      "fixedCardCode": "TINKOFF-N"
+    },
+    {
+      "comment": "Регулярная операция по шаблону",
+      "operationType": "expenditure",
+      "regexp": "Выполнена регулярная операция по шаблону:\\s?\\\"(?<SELLER>.*)\\\"\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Перевод частнику / Покупка Карта",
+      "operationType": "expenditure",
+      "regexp": "(Перевод\\.|Покупка\\,) [Кк]арта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\.( (?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+))? (Доступно|Баланс) (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Отмена на",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Отмена)\\s+на\\s+(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(\\s+|\\W)(?<VALUE_CURRENCY>\\D{1,3})(\\,.*)?(\\W|\\s+)карта\\s+\\*(?<CARD_CODE>\\d{4})\\s+Доступно\\s+(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(\\s+|\\W)(?<BALANCE_CURRENCY>\\D{1,3}).*"
+    },
+    {
+      "comment": "Покупка\\Операция на",
+      "operationType": "expenditure",
+      "regexp": "(Покупка|Операция|Платеж)[\\s\\W]на[\\s\\W](?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\s\\W](?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){3}|\\D{1})\\,\\s((Кешбек \\d+ \\D)?(?<NOTES>.*)\\,\\s)?(карта|счет карты)\\s\\*(?<CARD_CODE>\\d{4})\\s+(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\s\\W](?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*"
+    },
+    {
+      "comment": "Выплата процентов на вклад EUR",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Выплата процентов на вклад): (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>EUR)\\. Баланс: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>EUR)\\..*",
+      "fixedCardCode": "TINKOFF-EUR"
+    },
+    {
+      "comment": "Выписка по карте",
+      "operationType": "income",
+      "regexp": "Выписка\\s+по.*\\s+Вы\\s+заработали\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})(\\:\\s+(?<NOTES>.*))?",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "from_cash",
+      "regexp": "(Пополнение на)\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\,\\sсчет\\s+RUB\\.\\s+Банкомат\\.\\s+Доступно\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Снятие\\s+на\\s+(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\,\\s+карта\\s+\\*(?<CARD_CODE>\\d{4})\\s+Доступно\\s+(?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*"
+    },
+    {
+      "comment": "Пополнение на счёт",
+      "operationType": "income",
+      "regexp": "Пополнение (по\\sСБП\\s)?на\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})(\\,\\sсчет\\s+RUB\\.(\\s?(?<NOTES>.*))?)?\\s+(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Возврат",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Возврат)\\. Счет RUB\\. (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. ((?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\.\\s|)Доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Перевод. От.... частнику",
+      "operationType": "expenditure",
+      "regexp": "Перевод. От.*\\. Карта \\*(?<CARD_CODE>\\d{4})\\. (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Доступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Перевод\\Платеж на (без и с Продавцом)",
+      "operationType": "expenditure",
+      "regexp": "(Перевод|Платеж)\\s+на\\s+(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\,\\s+((счет\\s+\\D{3})\\.?)(\\s(?<SELLER>.*))?\\s+Баланс\\s+(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Возврат на",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Возврат( СБП)?)\\s+на\\s+(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\,\\s+счет\\s+RUB\\.?\\s+Доступно\\s+(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Перевод частному лицу и с карты \"Ребенка\"",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\sна[\\W\\s](?<VALUE>\\d+(?:[\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\W\\s](?<VALUE_CURRENCY>\\D{1})(\\,\\sот(.*)\\.)?\\,\\sкарта\\s\\*(?<CARD_CODE>\\d{4})\\.[\\W\\s]((?<SELLER>.*)\\s+)?(Доступно|Баланс)\\s+(?<BALANCE>\\d+(?:[\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\W\\s](?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Пополнение на карту",
+      "operationType": "income",
+      "regexp": "Пополнение\\sна\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})\\,\\sкарта\\s\\*(?<CARD_CODE>\\d{4})\\.\\s+Доступно\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(\\D{1}).*"
+    },
+    {
+      "comment": "Выплата на вклад CNY",
+      "operationType": "income",
+      "regexp": "(Выплата на вклад:|Зачислили) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\¥).*",
+      "fixedCardCode": "TINKOFF-CNY"
+    },
+    {
+      "comment": "На счет Black начислили кешбек",
+      "operationType": "income",
+      "regexp": "На\\s+счет\\s+Black\\s+начислили\\s+(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Покупка, счет карты.",
+      "operationType": "expenditure",
+      "regexp": "(Покупка|Операция)\\,\\sсчет\\sкарты\\s\\*(?<CARD_CODE>\\d{4})\\.\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})\\.\\s(?<SELLER>.*)\\.\\s(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Зачислили на счёт рублёвый ₽",
+      "operationType": "income",
+      "regexp": "(Выплата на вклад:|Зачислили) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\₽).*",
+      "fixedCardCode": "TINKOFF-RUB"
+    },
+    {
+      "comment": "Отмена, счет карты.",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Отмена)\\,\\sсчет\\sкарты\\s\\*(?<CARD_CODE>\\d{4})\\.\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})\\.\\s(?<SELLER>.*)\\.\\s(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Покупка по карте (dump pattern)",
+      "input": "Покупка 12.05.2026. Карта *1234. 1250.50 RUB. MAGNIT. Доступно 8400.25 RUB",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 1250.5,
+        "valueCurrency": "RUB",
+        "cardCode": "1234",
+        "seller": "MAGNIT",
+        "balance": 8400.25
+      }
+    }
+  ]
+}

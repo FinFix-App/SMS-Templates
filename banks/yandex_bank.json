@@ -1,0 +1,39 @@
+{
+  "bankName": "Яндекс Банк",
+  "senderNumbers": [
+    "com.yandex.bank"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка на",
+      "operationType": "expenditure",
+      "regexp": "Покупка на (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}), карта \\*(?<CARD_CODE>\\d{4})\\.( (?<NOTES>.*)\\.)? Доступно (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка на без номера кврты",
+      "operationType": "expenditure",
+      "regexp": "Покупка на (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Доступно (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "YANDEX-BANK"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Пополнение на (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Доступно (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "YANDEX-BANK"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Покупка с начислением баллов",
+      "input": "Покупка на 722.99 RUB, карта *7811. Начислим баллов +7. Доступно 3723.46 RUB.",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 722.99,
+        "valueCurrency": "RUB",
+        "cardCode": "7811",
+        "balance": 3723.46
+      }
+    }
+  ]
+}

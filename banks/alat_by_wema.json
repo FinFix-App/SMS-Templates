@@ -1,0 +1,22 @@
+{
+  "bankName": "Alat by Wema (Nigeria)",
+  "senderNumbers": [
+    "ALATbyWEMA"
+  ],
+  "dateFormats": [
+    "dd-MM-yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "ALAT Credit\\s+(?<VALUE_CURRENCY>\\D{3})(?<VALUE>\\d+(\\,\\d{3})*(\\.\\d{1,2})?)\\s+Acct No:\\d{4}\\*{4}(?<CARD_CODE>\\d{2})\\s+Desc.: (?<NOTES>.*)\\s+Bal: (?<BALANCE>\\d+(\\,\\d{3})*(\\.\\d{1,2})?)\\s+(?<DATE>[\\d\\-]+) (?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Расход",
+      "operationType": "expenditure",
+      "regexp": "ALAT Debit\\s+(?<VALUE_CURRENCY>\\D{3})(?<VALUE>\\d+(\\,\\d{3})*(\\.\\d{1,2})?)\\s+Acct No:\\d{4}\\*{4}(?<CARD_CODE>\\d{2})\\s+Desc.: (?<NOTES>.*)\\s+Bal: (?<BALANCE>\\d+(\\,\\d{3})*(\\.\\d{1,2})?)\\s+(?<DATE>[\\d\\-]+) (?<TIME>[\\d\\:]+).*"
+    }
+  ],
+  "tests": []
+}

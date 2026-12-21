@@ -1,0 +1,27 @@
+{
+  "bankName": "Связь-Банк",
+  "senderNumbers": [
+    "Sviaz-Bank"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Пополнение\\sКарта \\dx(?<CARD_CODE>\\d{4})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*\\sСумма (?<VALUE>\\d+,\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\sДоступно (?<BALANCE>\\d+,\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s.*"
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "Карта \\dx(?<CARD_CODE>\\d{4})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*\\sВыдача в банкомате\\sСумма (?<VALUE>\\d+,\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\s?Контакт-центр.*"
+    },
+    {
+      "comment": "Комиссия за СМС-информирование",
+      "operationType": "expenditure",
+      "regexp": "\\sКарта \\dx(?<CARD_CODE>\\d{4})\\s\\s(?<NOTES>СМС-информирование)\\sКомиссия (?<VALUE>\\d+,\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\sДоступно (?<BALANCE>\\d+,\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s.*"
+    }
+  ],
+  "tests": []
+}

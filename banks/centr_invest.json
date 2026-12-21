@@ -1,0 +1,27 @@
+{
+  "bankName": "Центр-инвест",
+  "senderNumbers": [
+    "CENTRINVEST"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<TIME>[\\d:]+) (?<DATE>[\\d\\.]+)\\s\\d{4}\\*(?<CARD_CODE>\\d{4})\\sПокупка\\s(?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\sв (?<SELLER>.*)\\sБаланс (?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3})[\\s\\S]*"
+    },
+    {
+      "comment": "Увеличение баланса",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d\\.]+)\\s+\\d{4}\\*(?<CARD_CODE>\\d{4})\\s+Баланс увеличен на (?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\s+Доступный баланс (?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3})[\\s\\S]*"
+    },
+    {
+      "comment": "Депозит",
+      "operationType": "from_cash",
+      "regexp": "(?<TIME>[\\d\\:]+) (?<DATE>[\\d\\.]+)\\s+\\d{4}\\*(?<CARD_CODE>\\d{4})\\s+Депозит\\s+(?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\s+в (?<NOTES>.*)\\s+Баланс (?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

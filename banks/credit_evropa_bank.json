@@ -1,0 +1,49 @@
+{
+  "bankName": "Кредит Европа Банк",
+  "senderNumbers": [
+    "C.E.BANK",
+    "CEBANK"
+  ],
+  "dateFormats": [
+    "dd/MM/yy",
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka po karte #(?<CARD_CODE>\\d{4}).*Summa: (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) Platezhny limit: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Покупка 2",
+      "operationType": "expenditure",
+      "regexp": "Pokupka po karte #(?<CARD_CODE>\\d{4}).*(?<DATE>\\d{2}\\.\\d{2}\\.\\d{4}) (?<TIME>[\\d\\:]+) Summa: (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*)\\. Platezhny limit: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Поступление на карту",
+      "operationType": "income",
+      "regexp": "Na kartu #(?<CARD_CODE>\\d{4}) postupilo (?<VALUE>\\d+(\\.\\d{2})?)(?<VALUE_CURRENCY>\\D{3}) (?<DATE>[\\d/]+) (?<TIME>[\\d\\:]+) Dost. limit:(?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Поступление на счет",
+      "operationType": "income",
+      "regexp": "Na schet nomer \\* (?<CARD_CODE>\\d{4}) postupilo\\s+(?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) .* (?<TIME>[\\d\\:]+) Platezhny limit: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Вернем процент",
+      "operationType": "income",
+      "regexp": "(?<NOTES>По итогам .*) #(?<CARD_CODE>\\d{4}) на Ваш счет зачислено (?<VALUE>\\d+(,\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Выплата процентов",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Vyplata procentov na schet).* #(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) Summa: (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3})."
+    },
+    {
+      "comment": "Вернем процент 2",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Po itogam .*) na Vash schet #(?<CARD_CODE>\\d{4}) zachisleno (?<VALUE>\\d+(,\\d{2})?) (?<VALUE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

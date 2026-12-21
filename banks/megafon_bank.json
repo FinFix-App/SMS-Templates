@@ -1,0 +1,28 @@
+{
+  "bankName": "Мегафон.Банк",
+  "senderNumbers": [
+    "5555"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Карта \\*{3}(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\. Покупка (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*)\\. Доступно: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Покупка 2",
+      "operationType": "expenditure",
+      "regexp": "Покупка на сумму (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\. Карта \\*{3}(?<CARD_CODE>\\d{4})\\. Доступно: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Проценты на остаток",
+      "operationType": "income",
+      "regexp": "(?<NOTES>МегаФон.Банк уведомляет о начислении процентов на остаток) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1}|\\D{3})\\.?",
+      "fixedCardCode": "МЕГАФОНБАНК"
+    }
+  ],
+  "tests": []
+}

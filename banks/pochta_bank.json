@@ -1,0 +1,39 @@
+{
+  "bankName": "Почта Банк",
+  "senderNumbers": [
+    "POCHTABANK",
+    "ru.letobank.Prometheus"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(KARTA|Карта)\\s+\\d\\*(?<CARD_CODE>\\d{4})\\s+(?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\s+(POKUPKA|Покупка)\\s+(?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){1,3})\\s+(?<SELLER>.*)\\s+(DOSTUPNO|Доступно)\\s+(?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3})"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4})\\s+([\\d\\:]+)\\s+Oplata\\s(?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\s+(?<SELLER>.*)\\s+Balans\\s(?<BALANCE>-?\\d+(\\.\\d{1,2}))(?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Пополнение от Пенсионного Фонда РФ) на (?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "POCHTABANK"
+    },
+    {
+      "comment": "Оплата PUSH",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D*)-?(?<CARD_CODE>\\d{4})\\s+(?<TIME>[\\d\\:]+)\\s+Оплата\\s+(?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){1,3})\\s+(?<SELLER>.*)\\s+Баланс\\s+(?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3})"
+    },
+    {
+      "comment": "Зачисление ЗП",
+      "operationType": "income",
+      "regexp": "Договор\\s+\\d+(?<CARD_CODE>\\d{4})\\.\\s+Пополнение на\\s+(?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.\\s+Доступно\\s+(?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    }
+  ],
+  "tests": []
+}

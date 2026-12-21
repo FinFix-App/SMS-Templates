@@ -1,0 +1,44 @@
+{
+  "bankName": "Банк Хоум Кредит",
+  "senderNumbers": [
+    "HomeCredit",
+    "ru.homecredit.mycredit"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<SELLER>.*)\\. Summa: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Karta \\*(?<CARD_CODE>\\d{4})\\. (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\..*"
+    },
+    {
+      "comment": "Оплата, списание",
+      "operationType": "expenditure",
+      "regexp": "(Oplata|Spisanie): (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Karta \\*(?<CARD_CODE>\\d{4})\\.?( (?<SELLER>.*)\\.)? (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)(\\.\\s*)?(Dostupno: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s*)?.*"
+    },
+    {
+      "comment": "Списание со счета карты",
+      "operationType": "expenditure",
+      "regexp": "Spisano so scheta karty \\*(?<CARD_CODE>\\d{4}) Summa: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "Na Vashu kartu (?<CARD_CODE>\\d{4}) postupili sredstva v razmere (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. (?<DATE>[\\d\\.]+)\\. Dostupno: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Выплата процентов",
+      "operationType": "income",
+      "regexp": "Karta: \\*(?<CARD_CODE>\\d{4}); (?<NOTES>Vyplata procentov; Period: ([\\d\\.]+.*)); Summa: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})."
+    },
+    {
+      "comment": "Перевод через СБП",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\s+на\\s+сумму\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\s+через\\s+СБП\\s+исполнен\\.\\s+Получатель\\s+\\-\\s+(?<SELLER>.*)",
+      "fixedCardCode": "HOMECREDIT"
+    }
+  ],
+  "tests": []
+}

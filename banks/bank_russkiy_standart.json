@@ -1,0 +1,37 @@
+{
+  "bankName": "Банк Русский Стандарт",
+  "senderNumbers": [
+    "RSB.RU"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Karta \\D* \\*(?<CARD_CODE>\\d{4})\\.\\s?Pokupka: -(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno: (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Karta \\D* \\*(?<CARD_CODE>\\d{4})\\. Snyatie nalichnih: -(?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. Bank Russkiy Standart"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "Karta \\D* \\*(?<CARD_CODE>\\d{4})\\. (Postuplenie na schet|Postuplenie): \\+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno: (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание комиссии за SMS сервис",
+      "operationType": "expenditure",
+      "regexp": "Karta \\D* \\*(?<CARD_CODE>\\d{4}) (?<NOTES>Spisanie komissii za sms-servis): -(?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+)\\. Dostupno: (?<BALANCE>\\d+( \\d{3})*.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. (?<SELLER>Russian Standard Bank)"
+    },
+    {
+      "comment": "Списание со счёта",
+      "operationType": "expenditure",
+      "regexp": "Karta \\D* \\*(?<CARD_CODE>\\d{4})\\.\\s?Spisanie so scheta: -(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Dostupno: (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\..*"
+    }
+  ],
+  "tests": []
+}

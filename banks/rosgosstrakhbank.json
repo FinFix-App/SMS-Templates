@@ -1,0 +1,22 @@
+{
+  "bankName": "Росгосстрахбанк",
+  "senderNumbers": [
+    "RGSBANK"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka( v internet-magazine)?: (?<SELLER>.*),(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+),karta \\d{4}\\*{3}(?<CARD_CODE>\\d{4}). summa:(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}), balance:(?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Получение наличных",
+      "operationType": "to_cash",
+      "regexp": "Poluchenie nalichnykh: (?<NOTES>.*),(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+),karta \\d{4}\\*{3}(?<CARD_CODE>\\d{4}). summa:(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}), balance:(?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,17 @@
+{
+  "bankName": "Halyk Bank (KZ)",
+  "senderNumbers": [
+    "7111"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) Pokupka (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) \\*\\*(?<CARD_CODE>\\d{4}) Ostatok (?<BALANCE>\\d+\\.\\d{2}).*"
+    }
+  ],
+  "tests": []
+}

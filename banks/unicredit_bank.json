@@ -1,0 +1,58 @@
+{
+  "bankName": "ЮниКредит Банк",
+  "senderNumbers": [
+    "UniCredit",
+    "ru.ucb.android"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка КК",
+      "operationType": "expenditure",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) ((?<NOTES>Комиссия за годовое обслуживание)|(Покупка|Оплата услуг|Операция в Банке)) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Баланс: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. Доступно: \\d+\\.\\d{2} \\D{3}( (?<SELLER>.*))?"
+    },
+    {
+      "comment": "Покупка ДК",
+      "operationType": "expenditure",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (Покупка|Оплата услуг|Операция в Банке) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Доступно: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})( (?<SELLER>.*))?"
+    },
+    {
+      "comment": "Увеличение баланса (коротко)",
+      "operationType": "income",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Баланс карты увеличен на (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Доступно: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})( (?<NOTES>.*))?"
+    },
+    {
+      "comment": "Увеличение баланса",
+      "operationType": "income",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Баланс карты увеличен на (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. (Баланс: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. )?Доступно: \\d+\\.\\d{2} \\D{3}( (?<NOTES>.*))?"
+    },
+    {
+      "comment": "Увеличение баланса 2",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d\\.]+) Баланс карты (?<CARD_CODE>\\d{4}) увеличен на (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Доступно: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})( (?<NOTES>.*))?"
+    },
+    {
+      "comment": "Зачисление средств (наличные)",
+      "operationType": "from_cash",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Зачисление средств (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Баланс: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. Доступно: \\d+\\.\\d{2} \\D{3}\\s?(?<NOTES>ATM.*)"
+    },
+    {
+      "comment": "Зачисление средств",
+      "operationType": "income",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Зачисление средств (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Баланс: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. Доступно: \\d+\\.\\d{2} \\D{3}\\s?(?<NOTES>.*)"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Выдача средств (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Доступно: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s?(?<NOTES>.*)"
+    },
+    {
+      "comment": "Разблокировка средств",
+      "operationType": "money_back",
+      "regexp": "Карта (?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (?<NOTES>Разблокированы средства) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Баланс: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\. Доступно: \\d+\\.\\d{2} \\D{3} (?<SELLER>.*)"
+    }
+  ],
+  "tests": []
+}

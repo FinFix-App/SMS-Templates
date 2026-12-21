@@ -1,0 +1,42 @@
+{
+  "bankName": "МТБанк",
+  "senderNumbers": [
+    "MTBANK"
+  ],
+  "dateFormats": [
+    "dd/MM/yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "KARTA:\\d{4}\\*(?<CARD_CODE>\\d{4})\\s+(?<DATE>[\\d/]+) (?<TIME>[\\d\\:]+)\\s+OPLATA (?<VALUE>\\d*( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(?<SELLER>.*)\\s+(OSTATOK|OST.DB) (?<BALANCE>-?\\d*( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    },
+    {
+      "comment": "Поступило",
+      "operationType": "income",
+      "regexp": "Uvazhaemyj klient! Na Vash schet \\d+(?<CARD_CODE>\\d{4}) (?<NOTES>postupilo) (?<VALUE>\\d*( \\d{3})*(,\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "income",
+      "regexp": "KARTA:[ \\d\\*]+(?<CARD_CODE>\\d{4})\\s+(?<DATE>[\\d/]+) (?<TIME>[\\d\\:]+)\\s+POPOLNENIE (?<VALUE>\\d*( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(?<NOTES>.*)\\s+OSTATOK (?<BALANCE>-?\\d*( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "KARTA:[ \\d\\*]+(?<CARD_CODE>\\d{4})\\s+(?<DATE>[\\d/]+) (?<TIME>[\\d\\:]+)\\s+NALICHNYE (?<VALUE>\\d*( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(?<NOTES>.*)\\s+OSTATOK (?<BALANCE>-?\\d*( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    },
+    {
+      "comment": "Плата за СМС",
+      "operationType": "expenditure",
+      "regexp": ".*\\d{4}\\*(?<CARD_CODE>\\d{4}) (?<DATE>[\\d/]+)?\\s+(?<NOTES>PLATA ZA SMS-UVEDOMLENIYA)(\\: SPISANO)?\\s+(?<VALUE>\\d*( \\d{3})*([\\.,]\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\s+[\\s\\S.]*"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "KARTA \\d.*(?<CARD_CODE>\\d{4})\\s+(?<DATE>[\\d-]+)\\s+(?<TIME>[\\d\\:]+)\\s+OPLATA\\s+(?<VALUE>\\d*( \\d{3})*(\\.\\d{2})?)(\\s|)(?<VALUE_CURRENCY>\\D{3})\\s+(?<SELLER>.*)\\s+(OSTATOK|OST.DB)\\s(?<BALANCE>-?\\d*( \\d{3})*(\\.\\d{2})?)(\\s|)(?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    }
+  ],
+  "tests": []
+}

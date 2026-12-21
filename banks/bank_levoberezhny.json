@@ -1,0 +1,27 @@
+{
+  "bankName": "Банк Левобережный",
+  "senderNumbers": [
+    "nskbl.ru"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "PLATEZH (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) PO KARTE (?<CARD_CODE>\\d{4})\\. (?<SELLER>.*)\\. (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*OSTATOK (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "POLUCHENIE NALICHNIKH (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) PO KARTE (?<CARD_CODE>\\d{4}). (?<NOTES>.*). (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) MSK.OSTATOK (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})."
+    },
+    {
+      "comment": "Платеж",
+      "operationType": "expenditure",
+      "regexp": "PLATEZH (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) PO KARTE (?<CARD_CODE>\\d{4}). (?<SELLER>.*). (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) MSK.OSTATOK (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})."
+    }
+  ],
+  "tests": []
+}

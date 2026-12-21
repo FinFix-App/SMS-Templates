@@ -1,0 +1,23 @@
+{
+  "bankName": "АК БАРС Банк",
+  "senderNumbers": [
+    "AKBARS"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd",
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Karta(\\s|)\\*(?<CARD_CODE>\\d{4})\\.\\s(Pokupka|Spisanie s karty|Retail)\\s(?<VALUE>\\d+(\\s\\d{3})*\\.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\.\\s(?<SELLER>.*?)(>.*)?\\.(\\sZarezervirovano.*|)\\s(?<DATE>[\\d-]+|[\\d.]+)\\s(?<TIME>[\\d:]+)\\.\\s(Ostatok|Dostupno)\\s(?<BALANCE>-?\\d+( \\d{3})*\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление ЗП",
+      "operationType": "income",
+      "regexp": "Popolnenie kontrakta\\*(?<CARD_CODE>\\d{4})\\.\\s(?<NOTES>.*) na (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\.\\s(?<DATE>[\\d-]+|[\\d.]+)\\s(?<TIME>[\\d:]+)\\.\\sOstatok\\s(?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

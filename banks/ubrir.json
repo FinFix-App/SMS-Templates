@@ -1,0 +1,79 @@
+{
+  "bankName": "Уральский банк реконструкции и развития (УБРиР)",
+  "senderNumbers": [
+    "UBRR",
+    "cb.ibank"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка/перевод",
+      "operationType": "expenditure",
+      "regexp": "(Purchase|ATM P2P Debit)\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s[\\d\\*]+(?<CARD_CODE>\\d{4})\\sAmount: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\sAv/Balance: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\sTerm: (?<SELLER>.*)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Покупка 2",
+      "operationType": "expenditure",
+      "regexp": "Pokupka\\s+(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s+[\\d\\*]+(?<CARD_CODE>\\d{4})\\s+Summa: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s+Ostatok: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s+Term: (?<SELLER>.*)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Покупка 3 рус",
+      "operationType": "expenditure",
+      "regexp": "Покупка\\s+\\d+\\*(?<CARD_CODE>\\d{4})\\s+Сумма\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\s+Остаток\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1})\\s+(?<SELLER>.*)"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "ATM P2P Credit\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s[\\d\\*]+(?<CARD_CODE>\\d{4})\\sAmount: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\sAv/Balance: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\sTerm: (?<SELLER>.*)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(Withdrawal|Snjatie nalichnyh)\\s+(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s+[\\d\\*]+(?<CARD_CODE>\\d{4})\\s+(Amount|Summa): (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s+(Av/Balance|Ostatok): (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s+Term: (?<NOTES>.*?)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Увеличение баланса",
+      "operationType": "income",
+      "regexp": "! Av/Balance\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\saccount:\\s[\\d\\*]+(?<CARD_CODE>\\d{4})\\sav/balance:\\s(?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s\\(\\+(?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Увеличение баланса 2",
+      "operationType": "income",
+      "regexp": "!\\s?Ostatok\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\sschet:\\s[\\d\\*]+(?<CARD_CODE>\\d{4})\\sdostupno:\\s(?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s\\(\\+(?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Уменьшение баланса",
+      "operationType": "expenditure",
+      "regexp": "! Av/Balance\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\saccount:\\s[\\d\\*]+(?<CARD_CODE>\\d{4})\\sav/balance:\\s(?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s\\(-(?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\)\\s[\\s\\S.]*"
+    },
+    {
+      "comment": "Зачисление ЗП",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Zachislenie zarabotnoy platy) na schet [\\d\\*]+(?<CARD_CODE>\\d{4}) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Purchase\\s+[\\d\\*]+(?<CARD_CODE>\\d{4})\\s+Amount: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s+Av/Balance: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s+Term: (?<SELLER>.*)\\s+.*\\s+(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Снятие наличных рус",
+      "operationType": "to_cash",
+      "regexp": "Выдача наличных\\s+[\\d\\*]+(?<CARD_CODE>\\d{4})\\s+Сумма (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{1})\\s+Остаток (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{1})\\s+(?<NOTES>.*)[\\s\\S.]*"
+    },
+    {
+      "comment": "Пополнение счёта",
+      "operationType": "from_cash",
+      "regexp": "Пополнение счета\\s+[\\d\\*]+(?<CARD_CODE>\\d{4})\\s+Сумма (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{1})\\s+Остаток (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{1})[\\s\\S.]*"
+    },
+    {
+      "comment": "Зачисление через СБП",
+      "operationType": "income",
+      "regexp": "Зачисление через СБП:\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\s+Отправитель:\\s+(?<NOTES>.*)",
+      "fixedCardCode": "UBRR"
+    }
+  ],
+  "tests": []
+}

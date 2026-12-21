@@ -1,0 +1,39 @@
+{
+  "bankName": "СКБ-Банк",
+  "senderNumbers": [
+    "SKB-BANK",
+    "SKBBANK"
+  ],
+  "dateFormats": [
+    "dd/MM/yy",
+    "dd/MM/yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "Карта \\d.*(?<CARD_CODE>\\d{4}) оплата (?<VALUE>\\d+( \\d{3})*(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) (?<DATE>[\\d/]+) Доступно (?<BALANCE>-?\\d+( \\d{3})*(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Оплата 2",
+      "operationType": "expenditure",
+      "regexp": "(Карта|Karta) \\d.*(?<CARD_CODE>\\d{4}) (оплата|oplata) (?<VALUE>\\d+( \\d{3})*(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (место|mesto) (?<SELLER>.*) (?<DATE>[\\d/]+) (Остаток|Ostatok|Доступно) (?<BALANCE>-?\\d+( \\d{3})*(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "Карта \\d\\*(?<CARD_CODE>\\d{4}) зачислено (?<VALUE>\\d+( \\d{3})*(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*)\\s(?<DATE>[\\d\\/]+)?. Доступно (?<BALANCE>-?\\d+( \\d{3})*(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Выплата процентов",
+      "operationType": "income",
+      "regexp": "Карта \\d\\*(?<CARD_CODE>\\d{4}) (?<NOTES>выплата процентов) (?<VALUE>\\d+( \\d{3})*(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<DATE>[\\d/]+)\\sДоступно (?<BALANCE>-?\\d+( \\d{3})*(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Перевод от частника",
+      "operationType": "income",
+      "regexp": "Счет \\d+(?<CARD_CODE>\\d{4}) зачислено (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<NOTES>перевод.*)"
+    }
+  ],
+  "tests": []
+}

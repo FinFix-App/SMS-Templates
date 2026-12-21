@@ -1,0 +1,22 @@
+{
+  "bankName": "Центральный региональный банк ДНР",
+  "senderNumbers": [
+    "crb"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "Zachislenie\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+);\\sOdobreno;\\s[\\d\\.]*(?<CARD_CODE>\\d{4});\\sSum:(?<VALUE>\\d+(,\\d{2})?)(?<VALUE_CURRENCY>\\D{3});.*\\sBal:(?<BALANCE>-?\\d+(,\\d{2})?)(?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    },
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "Spisanie\\s+(?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+);\\s+Odobreno;\\s+\\d{4}.*(?<CARD_CODE>\\d{4});\\s+Sum:(?<VALUE>\\d+(\\,\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3});(?<NOTES2>.*):(?<VALUE2>\\d+(\\,\\d{1,2})?)(?<VALUE2_CURRENCY>\\D{3});\\s+Bal:(?<BALANCE>-?\\d+(\\,\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3})\\s+.*"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,84 @@
+{
+  "bankName": "Ozon Банк",
+  "senderNumbers": [
+    "ru.ozon.card",
+    "ru.ozon.app.android",
+    "ru.ozon.fintech.finance",
+    "OzonFinance"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\-(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\s+(?<SELLER>.*)\\. Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\. Карта \\*(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "\\+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\s+Пополнение\\. Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\. Карта \\*(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Отмена покупки",
+      "operationType": "money_back",
+      "regexp": "\\+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\s+(?<NOTES>Отмена покупки) в (?<SELLER>.*)\\. Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\. Карта \\*(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Пополнение через СБП",
+      "operationType": "income",
+      "regexp": "Пополнение\\s(со своего счёта\\s)?через\\sСБП(\\.|\\sна)\\s(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\.,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1,3})\\.\\s(?<NOTES>.*?)(?=\\s+Баланс|$)(?:\\s+Баланс\\s+(?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1,3}))?",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Исходящий через СПБ",
+      "operationType": "expenditure",
+      "regexp": "Успешный\\sисходящий\\sперевод\\s(?<NOTES>.*)\\.\\s(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3})\\.\\s(?<SELLER>.*).*",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Выплата кешбека",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Выплата кешб[еэ]ка).*(\\+|\\.\\s)(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})[\\;\\.]\\s(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Покупка в",
+      "operationType": "expenditure",
+      "regexp": "Покупка\\sв\\s(?<SELLER>.*)[\\,\\.]\\s\\-?(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.\\s(Доступно|Баланс)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Покупка на",
+      "operationType": "expenditure",
+      "regexp": "(Покупка|Перевод\\s(через|по)\\sСБП)\\sна\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\.\\s(?<SELLER>[^\\.]*).*\\.\\s(Баланс|Доступно)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Возврат средств",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Возврат)\\s(от\\s(?<SELLER>.*)\\s)?(средств\\s)?на\\sсумму\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})(\\.\\s(Баланс|Доступно)\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}))?",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Возврат на / Отмена покупки в (с RUR)",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Возврат|Отмена покупки)\\s(от|в)\\s(?<SELLER>.*)\\.\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3})(\\.\\sБаланс\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}))",
+      "fixedCardCode": "OZON"
+    },
+    {
+      "comment": "Выплата процентов по вкладу",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Выплата процентов).*\\.\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1})\\.\\sБаланс\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "OZON-DEPOSIT"
+    },
+    {
+      "comment": "Пополнение на (перевод между счетами)",
+      "operationType": "income",
+      "regexp": "Пополнение\\sна\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{1,3})\\.\\s(?<NOTES>.*)\\.\\sДоступно\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "OZON"
+    }
+  ],
+  "tests": []
+}

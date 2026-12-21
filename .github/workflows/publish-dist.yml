@@ -1,0 +1,34 @@
+name: Build & Publish sms_templates.json and dist/sms_templates.json
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'banks/**'
+      - 'currencies.json'
+      - 'tools/TemplateTool.java'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Test and build sms_templates.json and dist/sms_templates.json
+        run: java tools/TemplateTool.java build
+      - name: Commit updated sms_templates.json and dist/sms_templates.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sms_templates.json dist/sms_templates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: rebuild sms_templates.json and dist/sms_templates.json"
+            git push
+          fi

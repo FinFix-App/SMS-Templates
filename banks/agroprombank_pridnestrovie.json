@@ -1,0 +1,15 @@
+{
+  "bankName": "Агропромбанк (Приднестровье)",
+  "senderNumbers": [
+    "1661"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Расход по карте",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Oперация по карте) \\*+(?<CARD_CODE>\\d{4}) на сумму (?<VALUE>\\d+( \\d{3})*(,\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\. Баланс: (?<BALANCE>-?\\d+( \\d{3})*(,\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

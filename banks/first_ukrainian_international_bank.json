@@ -1,0 +1,27 @@
+{
+  "bankName": "Первый Украинский Международный Банк",
+  "senderNumbers": [
+    "PUMB"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Расход",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) (?<DATE>[\\d-]+) (?<TIME>[\\d:]+) ZABLOKOVANO (?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}) \\(BALANCE (?<BALANCE>-?\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\) VLASNI KOSHTY \\d+\\.\\d{2}\\D{3} (?<SELLER>.*) Detali.*"
+    },
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "(?<VALUE>\\d+([\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3}) Spysannia\\s+(?<DATE>[\\d-]+) (?<TIME>[\\d:]+)\\s+Rakhunok: \\*(?<CARD_CODE>\\d{4})\\s+Dostupno: (?<BALANCE>\\d+([\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3})\\s+.*"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "(?<VALUE>\\d+([\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3}) Nadhodzhennia\\s+(?<DATE>[\\d-]+) (?<TIME>[\\d:]+)\\s+Rakhunok: \\*(?<CARD_CODE>\\d{4})\\s+Dostupno: (?<BALANCE>\\d+([\\s,]\\d{3})*(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3})\\s+.*"
+    }
+  ],
+  "tests": []
+}

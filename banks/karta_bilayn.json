@@ -1,0 +1,27 @@
+{
+  "bankName": "Карта Билайн",
+  "senderNumbers": [
+    "CardBeeline"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}); (Pokupka|Покупка): (?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3}); (Ostatok|Остаток): (?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3}); (?<SELLER>.*); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4});\\s*Пополнение:\\s*(?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3});\\s*Остаток:\\s*(?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3});\\s*(?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4});\\s*Postuplenie na summu (?<VALUE>\\d+.\\d{1,2}) (?<VALUE_CURRENCY>\\D{3})\\.(?<NOTES>.*)"
+    }
+  ],
+  "tests": []
+}

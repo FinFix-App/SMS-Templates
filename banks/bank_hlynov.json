@@ -1,0 +1,32 @@
+{
+  "bankName": "Банк Хлынов",
+  "senderNumbers": [
+    "bank-hlynov"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Karta (?<CARD_CODE>\\d{4}): (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+), spisanie (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}), (?<SELLER>.*)\\. Dostupno (?<BALANCE>-?\\d+(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) ([\\d\\.]+) ([\\d\\:]+) списание (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})( (?<SELLER>.*))? Баланс (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) ([\\d\\.]+) ([\\d\\:]+) зачисление (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) Баланс (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод по СПБ",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\s+(?<NOTES>.*)\\s+успешно\\s+отправлен\\.\\s+Списано\\s+(?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\s+со\\s+счета\\s+\\*(?<CARD_CODE>\\d{4})\\s+сумма\\s+(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\.\\s+Получатель:\\s+(?<SELLER>[^\\(]*)\\s+.*"
+    }
+  ],
+  "tests": []
+}

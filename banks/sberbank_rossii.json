@@ -1,0 +1,307 @@
+{
+  "bankName": "Сбербанк России",
+  "senderNumbers": [
+    "900",
+    "ru.sberbankmobile"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd",
+    "dd.MM.yy",
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Перевод от физ",
+      "operationType": "income",
+      "regexp": "(?<CARD_TYPE>[^\\d\\r\\n]+?)[\\s\\*\\-]*(?<CARD_CODE>\\d{4})[^\\d\\r\\n]*?(?:(?<DATE>\\d{2}\\.\\d{2}\\.\\d{2})\\s*)?(?:(?<TIME>\\d{2}:\\d{2})\\s*)?(?<OPERATION>[Пп]еревод)\\s+(?<VALUE>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s*(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\.?\\s+от\\s+(?<NOTES>.*?)\\s+Баланс:\\s*(?<BALANCE>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s*(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*"
+    },
+    {
+      "comment": "Покупка Списание с комиссией и без",
+      "operationType": "expenditure",
+      "regexp": "(Счёт карты)?(?!.*(?:Услуга|оплачена до))((?<NOTES>.*)\\:\\s)?(?<CARD_TYPE>\\D{3,5})\\-?\\s?\\*?(?<CARD_CODE>\\d{4}).*?:?(?<DATE>[\\d\\.]+)?\\s*(?<TIME>[\\d\\:]+)\\s+([пП]окупка|[оО]плата(\\s+услуг)?|списание|[пП]еревод)(?:\\s+на сумму)?(?:\\s+по СБП)?\\s+(?<VALUE>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\.?(?:\\s(?<NOTES2>с комиссией)\\s(?<VALUE2>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s*(?<VALUE_CURRENCY2>[A-Za-zА-Яа-я]{2,3}\\.?|[^\\d\\s.,]))?(?:\\s(?<SELLER>.+?))?\\s+Баланс:\\s+(?<BALANCE>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*"
+    },
+    {
+      "comment": "Покупка (Продавец с точками) Оплата",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{1,5})?\\-?\\s?\\*?(?<CARD_CODE>\\d{4})(\\s(?<DATE>[\\d\\.]+))?\\s(?<TIME>[\\d\\:]+) ([Пп]окупка( по СБП)?|Оплата) (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s(?<SELLER>.*)\\sБаланс:\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Оплата мобильного банка",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}) ((?<TIME>[\\d\\:]+)|(?<DATE>[\\d\\.]+)) (?<NOTES>оплата Мобильного банка.*|мобильный банк за.*|мобильный банк.*) (?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>(\\D{1})) Баланс: (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Отмена оплаты",
+      "operationType": "money_back",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}).*?(?<DATE>[\\d\\.]+) (?<NOTES>отмена .*) -?(?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3}) (?<SELLER>.*) Баланс: (?<BALANCE>-?\\d+(\\.\\d{2})*)(?<BALANCE_CURRENCY>\\D{1}|\\D{3})"
+    },
+    {
+      "comment": "Оплата годового обслуживания карты и др специфичные платежи",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4})(.*?(?<DATE>[\\d\\.]+))?\\s*(?<TIME>[\\d\\:]+) (?<NOTES>оплата годового обслуживания карты|списание платы за овердрафт) (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3})\\s.*Баланс: (?<BALANCE>-?\\d+(\\.\\d{2})*)(?<BALANCE_CURRENCY>\\D|\\D{3})"
+    },
+    {
+      "comment": "Зачисление из терминала",
+      "operationType": "from_cash",
+      "regexp": "(?<CARD_TYPE>\\D+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) ((?<DATE>[\\d\\.]+)\\s)?(?<TIME>[\\d\\:]+) [Зз]ачисление (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s+(?<NOTES>(ATM|OSB).*?)\\s?Баланс: (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Пополнение Копилки",
+      "operationType": "transfer",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE_FROM>\\d{4}): (?<NOTES>пополнение Копилки на \"Сберегательный счет\") на (сумму |)(?<VALUE>\\d+(\\.\\d{1,2})*)((?<VALUE_CURRENCY>\\D{1,3})(.|))",
+      "fixedCardCode": "КОПИЛКАСБСЧ"
+    },
+    {
+      "comment": "Пополнение Копилки",
+      "operationType": "transfer",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE_FROM>\\d{4}).*: (?<NOTES>пополнение Копилки на \"Универсальный на 5 лет\") на (сумму )?(?<VALUE>\\d+(\\.\\d{1,2})*)(?<VALUE_CURRENCY>\\D{1,3})\\.?",
+      "fixedCardCode": "КОПИЛКАУНИВ5"
+    },
+    {
+      "comment": "Перевод 4",
+      "operationType": "expenditure",
+      "regexp": "Сбербанк Бизнес Онлайн\\. (?<NOTES>.*) на сумму (?<VALUE>\\d+(-\\d{2})*) (?<VALUE_CURRENCY>\\D{3}) со счета \\d+(?<CARD_CODE>\\d{4}) на счет \\d+ исполнен Банком (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\."
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<CARD_TYPE>\\D+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4})\\s(.*?(?<DATE>[\\d\\.]+) )?(?<TIME>[\\d\\:]+) [Вв]ыдача( наличных)? (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})( (?<NOTES2>с комиссией) (?<VALUE2>\\d{1,3}([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s*(?<VALUE_CURRENCY2>[A-Za-zА-Яа-я]{2,3}\\.?|[^\\d\\s.,]))? (?<NOTES>.*) Баланс: (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})?"
+    },
+    {
+      "comment": "Перевод",
+      "operationType": "expenditure",
+      "regexp": "(Сбербанк Онлайн. )?(С Вашей карты \\*\\*\\*\\* |С Вашего счета \\d*)(?<CARD_CODE>\\d{4}) (?<NOTES>произведен перевод.*?)( №.*)? на сумму (?<VALUE>\\d+(\\,\\d{2})*) (?<VALUE_CURRENCY>\\D|\\D{3})\\."
+    },
+    {
+      "comment": "Перевод с комиссией",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}) ([\\d\\:]+) (?<NOTES>перевод) (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3}) (?<NOTES2>с комиссией) (?<VALUE2>\\d+(\\.\\d{2})*)\\s*(?<VALUE_CURRENCY2>[A-Za-zА-Яа-я]{2,3}\\.?|[^\\d\\s.,]) Баланс: (?<BALANCE>-?\\d+(\\.\\d{2})*)(?<BALANCE_CURRENCY>\\D|\\D{3})"
+    },
+    {
+      "comment": "Перевод 3 (на карту)",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}).*: перевод (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3})\\. (?<NOTES>на карту получателя.*) выполнен"
+    },
+    {
+      "comment": "Возврат покупки по СБП",
+      "operationType": "money_back",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}) (?<TIME>[\\d\\:]+) (?<NOTES>Возврат покупки по СБП) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*) Баланс: (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Перевод между своими счетами",
+      "operationType": "transfer",
+      "regexp": "(\\D.+?)\\-?\\s?\\*?(?<CARD_CODE_FROM>\\d{4}) ([\\d\\:]+)?\\s?(Перевод|Зачисление средств) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) на (карту|счёт) (?<CARD_TYPE>\\D.+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4})\\. Баланс (вклада|счёта|карты)\\: (\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\D{1}\\, баланс (карты|счёта)\\: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Оплата услуг",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}).*: (?<NOTES>оплата услуг) (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3}) (?<SELLER>((?!\\(\\d{10}\\)).)*).*"
+    },
+    {
+      "comment": "Автоплатеж",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Автоплатеж .*) с карты .*(?<CARD_CODE>\\d{4}) исполнен\\. Ваш счет на сумму (?<VALUE>\\d+(\\,\\d{2})*) (?<VALUE_CURRENCY>\\D|\\D{3})\\. оплачен.*"
+    },
+    {
+      "comment": "Взыскание",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4})(.*?(?<DATE>[\\d\\.]+))?\\s*(?<TIME>[\\d\\:]+) (?<NOTES>взыскание/арест по требованию судебных органов) (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3}) Баланс: (?<BALANCE>-?\\d+(\\.\\d{2})*)(?<BALANCE_CURRENCY>\\D|\\D{3}) .*"
+    },
+    {
+      "comment": "Взыскание коротко",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}).*?(?<DATE>[\\d\\.]+) (?<NOTES>.зыскание.*) на (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D|\\D{3})\\..*"
+    },
+    {
+      "comment": "Отмена, возврат покупки",
+      "operationType": "money_back",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4})(.*?(?<DATE>[\\d\\.]+))?\\s*((?<TIME>[\\d\\:]+) )?(?<NOTES>((ОТКАЗ )?отмена|возврат) покупки) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})( ((?<SELLER>.*) )?Баланс: (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}))?"
+    },
+    {
+      "comment": "Исполнение автоплатежа",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Исполнение Автоплатежа .*) прошло успешно\\. Ваш счет на сумму (?<VALUE>\\d+(\\.\\d{1,2})*) (?<VALUE_CURRENCY>\\D{3})\\. с карты (?<CARD_TYPE>\\D{4})(?<CARD_CODE>\\d{4}) оплачен\\. (?<NOTES2>Комиссия) составила (?<VALUE2>\\d+(\\.\\d{1,2})*) (?<VALUE2_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Перевод от физ лица. без\\и с сообщением",
+      "operationType": "income",
+      "regexp": "(?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})(?<CARD_TYPE>\\D+)(?<CARD_CODE>\\d{4})(\\sСообщение:\\s+(?<NOTES>.*)|)"
+    },
+    {
+      "comment": "Оплата за уведомления / за кредит / Автоплатёж",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D+?)?\\-?\\s?\\*?(?<CARD_CODE>\\d{4})(\\s(?<DATE>[\\d\\.]+))? (?<TIME>[\\d\\:]+) (Оплата|списание) (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>(\\D{1})) (?<NOTES>за уведомления|за кредит|Автоплатёж)(\\.)?.* Баланс:? (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Услуга «Уведомления» (Мобильный банк) оплачена до",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D.+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4})\\s+(?<DATE>[\\d\\.]+)\\s?(?<TIME>[\\d\\:]+)\\s+Списание\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.\\s+(?<SELLER>Услуга «Уведомления( об операциях)?»).*(?<NOTES>оплачена до.*)\\.\\s+Баланс:\\s+(?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})\\."
+    },
+    {
+      "comment": "Платёж по кредиту",
+      "operationType": "expenditure",
+      "regexp": "Универсальный\\s+\\*(?<CARD_CODE>\\d{4})\\s+(?<NOTES>Платёж по кредиту)\\s+(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s+Баланс:\\s+(?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Платёж по кредиту",
+      "operationType": "expenditure",
+      "regexp": "Сберсчёт\\s+\\*(?<CARD_CODE>\\d{4})\\s+(?<NOTES>Платёж по кредиту)\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s+Баланс:\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод от физлица 2",
+      "operationType": "income",
+      "regexp": "Перевод (?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D{1}) от (?<NOTES>.*)\\s+Баланс (?<CARD_TYPE>\\D+)-?(?<CARD_CODE>\\d{4}): (?<BALANCE>-?\\d+(\\.\\d{2})*)(?<BALANCE_CURRENCY>\\D{1})[\\s\\S.]*"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "Сбербанк Бизнес Онлайн: Поступление (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) на счет \\d+-?(?<CARD_CODE>\\d{4}) со счета \\d+ (?<NOTES>по документу.*)\\. Баланс: (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\.*"
+    },
+    {
+      "comment": "Автоплатёж",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Автоплатёж .*) на (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){1,3}).* с карты (?<CARD_TYPE>\\D+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) исполнен\\. (?<NOTES2>Комиссия) (?<VALUE2>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s*(?<VALUE_CURRENCY2>[A-Za-zА-Яа-я]{2,3}\\.?|[^\\d\\s.,]).*"
+    },
+    {
+      "comment": "Перевот от частника Push",
+      "operationType": "income",
+      "regexp": "(\\D+)?\\+([\\s\\W])?(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)([\\s\\W])(?<VALUE_CURRENCY>\\D{1})(\\s\\—\\s|\\s)(Карта|(Счёт карты )?(?<CARD_TYPE>[^\\W]*))([\\s\\W]+)(?<CARD_CODE>\\d{4})( \\\"(?<NOTES>.*)\\\")?.*"
+    },
+    {
+      "comment": "Перевод от ФЛ Push",
+      "operationType": "income",
+      "regexp": "((?<NOTES>[^\\s].*)\\s)?\\+(\\s|)(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\s+[\\-\\—]\\s+Баланс:\\s+(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1})\\s+(?<CARD_TYPE>\\D+)\\s+.*\\s+(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Расход",
+      "operationType": "expenditure",
+      "regexp": "(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})(|,\\s+(?<NOTES2>Комиссия)\\s+(?<VALUE2>\\d+([\\.\\s,]\\d{3})*(,\\d{1,2})?)\\s+(?<VALUE2_CURRENCY>\\D{1}))\\s+[\\-\\—]\\s+Баланс:\\s+(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{1})\\s+(?<CARD_TYPE>\\D+)\\s+.*\\s+(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "Сбер.счёт \\*(?<CARD_CODE>\\d{4}) ([\\d\\:]+) Выдача (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) Баланс: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод со счёта",
+      "operationType": "expenditure",
+      "regexp": "(Сбер\\.|Накопительный\\s)счёт \\*(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\:]+) Перевод (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) Баланс: (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод от частника без кода карты",
+      "operationType": "income",
+      "regexp": "Перевод (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>от.*)[\\s\\S.]*",
+      "fixedCardCode": "SBERBANK"
+    },
+    {
+      "comment": "Перевод от частника без кода карты 2",
+      "operationType": "income",
+      "regexp": "(Сбербанк Онлайн\\.\\s|)(?<NOTES>.*) перевел\\(а\\) [Вв]ам (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){1,3})",
+      "fixedCardCode": "SBERBANK"
+    },
+    {
+      "comment": "Погашение кредита",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4})(.*?(?<DATE>[\\d\\.]+))?\\s+(?<TIME>[\\d:]+)\\s+(?<NOTES>погашение кредита)\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s+Баланс:\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Зачисление зарплаты/пенсии/премии/процентов/пособия на детей и проч",
+      "operationType": "income",
+      "regexp": "(?<CARD_TYPE>[^\\d\\r\\n]+?)[\\s\\*\\-]*(?<CARD_CODE>\\d{4})[^\\d\\r\\n]*?(?:(?<DATE>\\d{2}\\.\\d{2}\\.\\d{2})\\s*)?(?:(?<TIME>\\d{2}:\\d{2})\\s*)?([Зз]ачисление(?:\\s(?:зарплаты|пенсии|пособия на детей|премии|отпускных|процентов|военной пенсии|аванса|под отчет))?|[Пп]еречисление(?:\\sпроцентов)?|поправка по счету|[Кк]апитализация(?:\\sна)?|операция зачисления на сумму|Выплатили проценты)\\s+(?<VALUE>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s*(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\.?(\\s+(?<NOTES>.*?))?\\s+Баланс:\\s*(?<BALANCE>\\d*(?:[\\.\\s\\,\\W]\\d{3})*(?:[\\.\\,]\\d{1,2})?)\\s*(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*"
+    },
+    {
+      "comment": "Перевод от частника",
+      "operationType": "income",
+      "regexp": "(?<CARD_TYPE>\\D+?)?\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+)?([\\d\\:]+)?( зачислен)? [Пп]еревод( по СБП)? (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (от|из) (?<NOTES>[^\\.]*\\.).*"
+    },
+    {
+      "comment": "Перевод из",
+      "operationType": "income",
+      "regexp": "Перевод из .*\\+(?<VALUE>\\d+(\\.\\d{2})*)(?<VALUE_CURRENCY>\\D{1}) от (?<NOTES>.*) (?<CARD_TYPE>\\D+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) \\— Баланс: (?<BALANCE>-?\\d+(\\.\\d{2})*)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод из",
+      "operationType": "income",
+      "regexp": "(?<CARD_TYPE>\\D+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) (?<TIME>[\\d\\:]+) [Пп]еревод из .* \\+(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>от .*\\.)\\s(Баланс:\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}))?.*"
+    },
+    {
+      "comment": "Выплата % по счету",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Выплата %) по счету (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) Счет \\*(?<CARD_CODE>\\d{4})\\s+Баланс\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}) (?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Перевод от Имя Ф.",
+      "operationType": "income",
+      "regexp": "(?<CARD_TYPE>\\D+?)?\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) ([\\d\\:]+) (?<NOTES>.*\\.) перевел\\(а\\) вам (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\..*"
+    },
+    {
+      "comment": "Оплата уведомлений",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D.+?)\\-?\\s?\\*?(?<CARD_CODE>\\d{4}) (?<TIME>[\\d\\:]+) (?<SELLER>Оплата уведомлений( по СберКартам)?( по счетам СберКарт)?) (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.? (?<NOTES>(до|Следующее списание) ([\\d\\.]+))\\. Баланс: (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод по СБП из",
+      "operationType": "income",
+      "regexp": "(?<CARD_TYPE>\\D+?)?\\-?\\*?(?<CARD_CODE>\\d{4})\\s([\\d\\:]+)\\sПеревод\\sпо\\sСБП\\sиз[^\\+]*\\+(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\sот\\s(?<NOTES>[^\\.]*\\.)(\\sБаланс\\:\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}))?.*"
+    },
+    {
+      "comment": "Счёт карты Оплата",
+      "operationType": "expenditure",
+      "regexp": "Счёт карты (?<CARD_TYPE>\\D+?)?\\-?\\s?\\*?(?<CARD_CODE>\\d{4})?\\s(?<TIME>[\\d\\:]+) Оплата (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\sБаланс:\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Вклад в юанях",
+      "operationType": "income",
+      "regexp": "Вклад\\sв\\sюанях\\s\\*(?<CARD_CODE>\\d{4})?\\s(?<NOTES>Выплатили проценты)\\s(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\.\\sБаланс:\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Покупка по карте МИР",
+      "input": "МИР-1234 12:30 Покупка 450,50р PYATEROCHKA Баланс: 12 340,00р",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 450.5,
+        "valueCurrency": "RUB",
+        "cardCode": "1234",
+        "seller": "PYATEROCHKA",
+        "balance": 12340
+      }
+    },
+    {
+      "name": "Зачисление",
+      "input": "МИР-1234 10:15 зачисление 25 000р Зарплата Баланс: 37 340р",
+      "expect": {
+        "operationType": "income",
+        "value": 25000,
+        "valueCurrency": "RUB",
+        "cardCode": "1234",
+        "balance": 37340
+      }
+    },
+    {
+      "name": "Покупка в INR (символ ₹)",
+      "input": "ECMC1234 15:30 Покупка 1500₹ PEREKRESTOK Баланс: 5000₹",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 1500,
+        "valueCurrency": "INR",
+        "cardCode": "1234",
+        "seller": "PEREKRESTOK",
+        "balance": 5000
+      }
+    },
+    {
+      "name": "Покупка в INR (код)",
+      "input": "ECMC1234 15:30 Покупка 1500 INR PEREKRESTOK Баланс: 5000 INR",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 1500,
+        "valueCurrency": "INR",
+        "cardCode": "1234",
+        "seller": "PEREKRESTOK",
+        "balance": 5000
+      }
+    }
+  ]
+}

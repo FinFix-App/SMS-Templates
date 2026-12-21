@@ -1,0 +1,53 @@
+{
+  "bankName": "Уралсиб",
+  "senderNumbers": [
+    "URALSIB"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "BANK URALSIB\\.\\s?\\d{4}\\*{3}(?<CARD_CODE>\\d{4}) (?<DATE>[\\d-]+) (?<TIME>[\\d:]+) summa (?<VALUE>\\d+( \\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3});\\s?(?<SELLER>.*);\\s?Ostatok (?<BALANCE>-?\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3});?"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}). Karta\\s\\*(?<CARD_CODE>\\d{4}),\\s(?<SELLER>.*), (?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+).\\sOstatok (?<BALANCE>\\d+(\\.\\d{2})?)\\s(?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Snyatie nalichnyh (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}). Karta\\s\\*(?<CARD_CODE>\\d{4}),\\s(?<NOTES>.*), (?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+).\\sOstatok (?<BALANCE>\\d+(\\.\\d{2})?)\\s(?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Postuplenie (?<DATE>[\\d-]*) (?<TIME>[\\d:]*) summa (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3});(?<NOTES>.*); Ostatok (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "(?<NOTES>POSTUPLENIE SREDSTV) KARTA \\*(?<CARD_CODE>\\d{4}): (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Karta \\*\\d{4} (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\. Ostatok (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\."
+    },
+    {
+      "comment": "Отмена операции",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Otmena operacii). Summa (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); Karta \\*(?<CARD_CODE>\\d{4}), (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)\\. Ostatok (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Перевод",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) (?<NOTES>Perevod) (?<DATE>[\\d-]+) (?<TIME>[\\d:]+) summa (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3});(?<SELLER>.*); Ostatok (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Списание со счёта",
+      "operationType": "expenditure",
+      "regexp": "SPISANIE.*\\: (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. (?<DATE>[\\d.]+) (?<TIME>[\\d:]+)\\. Ostatok (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "URALSIB"
+    }
+  ],
+  "tests": []
+}

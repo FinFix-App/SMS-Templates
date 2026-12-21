@@ -1,0 +1,45 @@
+{
+  "bankName": "Яндекс.Деньги",
+  "senderNumbers": [
+    "1960",
+    "ru.yandex.money",
+    "YandexMoney",
+    "ru.yoo.money",
+    "YooMoney"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy",
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(Яндекс\\.Деньги|ЮMoney), кошелек \\*(?<CARD_CODE>\\d{4})\\s+Вы заплатили (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\s+Доступно (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}).*"
+    },
+    {
+      "comment": "Оплата 2",
+      "operationType": "expenditure",
+      "regexp": "(Я\\.Кард: )?[Вв]ы\\s+заплатили\\s+(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s((?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\s)?\\((?<SELLER>.*)\\)\\.\\s+(Доступно|Баланс:)\\s+(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})[\\s\\S.]*",
+      "fixedCardCode": "YANDEX-MONEY"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "(Яндекс\\.Деньги|ЮMoney)[,\\.] [Кк]ошелек \\*(?<CARD_CODE>\\d{4})\\s+пополнен на (?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+Доступно: (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Поступление в кошелек",
+      "operationType": "income",
+      "regexp": "(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\s+в\\s+кошелек\\s+(?<NOTES>.*)[\\s\\S.]*",
+      "fixedCardCode": "YANDEX-MONEY"
+    },
+    {
+      "comment": "Перевод из кошелька",
+      "operationType": "expenditure",
+      "regexp": "Вы\\s+заплатили\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\s+из\\s+кошелька\\s+(?<NOTES>.*)[\\s\\S.]*",
+      "fixedCardCode": "YANDEX-MONEY"
+    }
+  ],
+  "tests": []
+}

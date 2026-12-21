@@ -1,0 +1,17 @@
+{
+  "bankName": "Expressbank (AZ)",
+  "senderNumbers": [
+    "8893"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Расход",
+      "operationType": "expenditure",
+      "regexp": "Mebleg:\\s+\\-(?<VALUE>\\d+( \\d{3})*(.\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3}).*\\s+.*\\s+Kart:\\s\\*(?<CARD_CODE>\\d{4})\\s+Tarix: (?<DATE>[\\d\\-]+)\\s(?<TIME>[\\d\\:]+)\\s+Merchant:\\s(?<SELLER>.*)\\s+Balans:\\s(?<BALANCE>\\d+( \\d{3})*(.\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

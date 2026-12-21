@@ -1,0 +1,52 @@
+{
+  "bankName": "РосЕвроБанк",
+  "senderNumbers": [
+    "RosEvroBank"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>OPLATA)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sMESTO (?<SELLER>.*)\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>ПОКУПКА)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\sБАЛАНС:\\s*(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>POPOLNENIE)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+    },
+    {
+      "comment": "Пополнение рус",
+      "operationType": "income",
+      "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>ПОПОЛНЕНИЕ)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\sVYDACHA NALICHNYH\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+    },
+    {
+      "comment": "Выдача наличных рус",
+      "operationType": "to_cash",
+      "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\sВЫДАЧА\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Списание комиссии",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\s(?<NOTES>SPISANIE KOMISSII)\\sSUMMA (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sCARD [\\d\\*]*(?<CARD_CODE>\\d{4})\\s(.*)\\sBALANCE (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2}))"
+    },
+    {
+      "comment": "Списание комиссии рус",
+      "operationType": "expenditure",
+      "regexp": "\\d\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>СПИСАНИЕ КОМИССИИ)\\s(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sБАЛАНС:(?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    }
+  ],
+  "tests": []
+}

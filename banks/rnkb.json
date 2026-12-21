@@ -1,0 +1,23 @@
+{
+  "bankName": "РНКБ",
+  "senderNumbers": [
+    "RNCB"
+  ],
+  "dateFormats": [
+    "yy-MM-dd",
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Popolnenie, [Kk]arta:(?<CARD_CODE>\\d{4}) summa:(?<VALUE>\\d+(\\.\\d{3})*[,\\.]\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s+balans:(?<BALANCE>-?\\d+(\\.\\d{3})*[,\\.]\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s+(\\(vremya operatsii MSK )?(?<DATE>[\\d-]+) (?<TIME>[\\d\\:]+)(\\))?"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka, Karta:(?<CARD_CODE>\\d{4}) summa:(?<VALUE>\\d+.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s+balans:(?<BALANCE>-?\\d+.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})\\s+(?<SELLER>.*)\\s+\\(vremya operatsii MSK (?<DATE>[\\d-]+) (?<TIME>[\\d\\:]+)\\)"
+    }
+  ],
+  "tests": []
+}

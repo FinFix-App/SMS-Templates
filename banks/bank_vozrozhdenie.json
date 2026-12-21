@@ -1,0 +1,17 @@
+{
+  "bankName": "Банк Возрождение",
+  "senderNumbers": [
+    "vbank.ru"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка/перевод",
+      "operationType": "expenditure",
+      "regexp": "(Pokupka|Perevod na kartu|Spisanie), Summa:(?<VALUE>\\d+(,\\d{2})?) (?<VALUE_CURRENCY>\\D{3}), Karta:\\d\\.\\.(?<CARD_CODE>\\d{4}), Data:(?<DATE>[\\d\\.]+), Inf:(?<SELLER>.*), Kod:\\d{6}\\. Dostupno:(?<BALANCE>-?\\d+(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

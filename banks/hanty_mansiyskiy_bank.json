@@ -1,0 +1,37 @@
+{
+  "bankName": "Ханты-Мансийский Банк",
+  "senderNumbers": [
+    "KHMB.RU"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d-]+) (?<TIME>[\\d:]+) Karta \\dx(?<CARD_CODE>\\d{4}) Pokupka \\((?<SELLER>.*)\\).*Summa (?<VALUE>\\d+( \\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) Dostupno (?<BALANCE>-?\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка 2",
+      "operationType": "expenditure",
+      "regexp": "Вы заплатили (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{1}|\\D{3})\\.? в (?<SELLER>.*) картой \\*(?<CARD_CODE>\\d{4})\\. Доступно (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{1}|\\D{3})\\.?"
+    },
+    {
+      "comment": "Покупка 3",
+      "operationType": "expenditure",
+      "regexp": "Вы заплатили (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{1}|\\D{3})\\.? со счета \\*(?<CARD_CODE>\\d{4})\\. Доступно (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{1}|\\D{3})\\.?"
+    },
+    {
+      "comment": "Зачисление средств",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d-]+) (?<TIME>[\\d:]+) Schet \\dxxx(?<CARD_CODE>\\d{5}) (?<NOTES>Zachislenie sredstv) Summa (?<VALUE>\\d+(\\.\\d{3})*,\\d{2}) (?<VALUE_CURRENCY>\\D{3}) Dostupno (?<BALANCE>-?\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<DATE>[\\d-]+) (?<TIME>[\\d:]+) Karta \\dx(?<CARD_CODE>\\d{4}) (?<NOTES>Vydacha nalichnyh) .*Summa (?<VALUE>\\d+( \\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) Dostupno (?<BALANCE>-?\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

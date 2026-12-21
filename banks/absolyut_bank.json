@@ -1,0 +1,27 @@
+{
+  "bankName": "Абсолют Банк",
+  "senderNumbers": [
+    "AbsolutBank"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Списание со счета",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>СПИСАНО) (?<VALUE>\\d+( \\d{3})?,\\d{2}) (?<VALUE_CURRENCY>\\D{3}) со Счета \\d+(?<CARD_CODE>\\d{4}); (?<TIME>[\\d:]+) \\D{3} (?<DATE>[\\d\\.]+); (?<NOTES2>Комиссия) (?<VALUE2>\\d+( \\d{3})?,\\d{2}) \\D{3},.*"
+    },
+    {
+      "comment": "Списание с карты",
+      "operationType": "expenditure",
+      "regexp": "SPISANO (?<VALUE>\\d+( \\d{3})?\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); KARTA \\*(?<CARD_CODE>\\d{4}); (?<SELLER>.*); (?<TIME>[\\d-]+) (?<DATE>[\\d\\.]+).*; BALANS (?<BALANCE>\\d+( \\d{3})?\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Списание с карты рус",
+      "operationType": "expenditure",
+      "regexp": "СПИСАНО (?<VALUE>\\d+( \\d{3})?\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) с карты \\*(?<CARD_CODE>\\d{4}) в (?<SELLER>.*), (?<TIME>[\\d:]+) .*, (?<DATE>[\\d\\.]+)\\. Баланс (?<BALANCE>\\d+( \\d{3})?\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

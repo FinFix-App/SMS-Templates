@@ -1,0 +1,59 @@
+{
+  "bankName": "Вайлдберриз Банк",
+  "senderNumbers": [
+    "com.wildberries.ru"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Покупка\\s+на\\s+(?<SELLER>.*?)\\s+(?<VALUE>\\d+(?:\\s\\d{3})*(?:[\\,\\.]\\d{1,2})?)\\s*(?<VALUE_CURRENCY>[^\\d\\s.,]{1,5})[\\s\\S]*?Доступно\\s+(?<BALANCE>\\d+(?:\\s\\d{3})*(?:[\\,\\.]\\d{1,2})?)\\s*(?<BALANCE_CURRENCY>[^\\d\\s.,]{1,5}).*",
+      "fixedCardCode": "WB-BANK"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Пополнение\\s+по\\s+СБП\\s+(?<VALUE>\\d+(?:\\s\\d{3})*(?:[\\,\\.]\\d{1,2})?)\\s*(?<VALUE_CURRENCY>[^\\d\\s.,]{1,5})[\\s\\S]*?(?:от\\s+)?(?<NOTES>.*?)(?:\\r?\\n|$)\\s*Доступно\\s+(?<BALANCE>\\d+(?:\\s\\d{3})*(?:[\\,\\.]\\d{1,2})?)\\s*(?<BALANCE_CURRENCY>[^\\d\\s.,]{1,5}).*",
+      "fixedCardCode": "WB-BANK"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Покупка на WB",
+      "input": "Покупка на PYATEROCHKA 1 490 ₽. Доступно 2 510 ₽",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 1490,
+        "valueCurrency": "RUB",
+        "cardCode": "WB-BANK",
+        "seller": "PYATEROCHKA",
+        "balance": 2510
+      }
+    },
+    {
+      "name": "Покупка на WB в INR (символ ₹)",
+      "input": "Покупка на PYATEROCHKA 100 ₹. Доступно 900 ₽",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 100,
+        "valueCurrency": "INR",
+        "cardCode": "WB-BANK",
+        "seller": "PYATEROCHKA",
+        "balance": 900
+      }
+    },
+    {
+      "name": "Покупка на WB в INR (код)",
+      "input": "Покупка на PYATEROCHKA 100 INR. Доступно 900 ₽",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 100,
+        "valueCurrency": "INR",
+        "cardCode": "WB-BANK",
+        "seller": "PYATEROCHKA",
+        "balance": 900
+      }
+    }
+  ]
+}

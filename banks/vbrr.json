@@ -1,0 +1,33 @@
+{
+  "bankName": "Всероссийский банк развития регионов",
+  "senderNumbers": [
+    "VBRR"
+  ],
+  "dateFormats": [
+    "dd.MM.yy",
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата со счета",
+      "operationType": "expenditure",
+      "regexp": "\\d{6}\\*{2}(?<CARD_CODE>\\d{4}); Oplata (?<SELLER>.*);Summa (?<VALUE>\\d+( \\d{3})*?.\\d{2});.*;(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\."
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "Карта \\d\\*(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) оплата (?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D) (?<SELLER>.*) Доступно: (?<BALANCE>\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D).*"
+    },
+    {
+      "comment": "Оплата услуг",
+      "operationType": "expenditure",
+      "regexp": "\\d+\\D+(?<CARD_CODE>\\d{4}); Oplata(?<SELLER>.*); (?<NOTES>.*);Summa (?<VALUE>\\d+\\.\\d{2});(.*);(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Оплата 2",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{2})-?(?<CARD_CODE>\\d{4}) ([\\d\\:]+) оплата (?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*) Доступно: (?<BALANCE>-?\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    }
+  ],
+  "tests": []
+}

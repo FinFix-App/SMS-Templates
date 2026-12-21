@@ -1,0 +1,17 @@
+{
+  "bankName": "Банк Аверс",
+  "senderNumbers": [
+    "AVERS"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Karta \\*{3}(?<CARD_CODE>\\d{4}) pokupka, (?<SELLER>.*), summa (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Dostupno: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

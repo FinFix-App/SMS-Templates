@@ -1,0 +1,22 @@
+{
+  "bankName": "Банк СОЮЗ (АО)",
+  "senderNumbers": [
+    "BankSoyuz"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Перевод СБП от ... с телефоном",
+      "operationType": "income",
+      "regexp": "Перевод СБП (?<NOTES>.*) \\d+.*\\. Зачислено (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})",
+      "fixedCardCode": "IBANK-RUB"
+    },
+    {
+      "comment": "Перевод СБП",
+      "operationType": "expenditure",
+      "regexp": "IBANK (?<SELLER>Перевод СБП) (?<NOTES>в\\s.*)\\, сумма (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\.",
+      "fixedCardCode": "IBANK-RUB"
+    }
+  ],
+  "tests": []
+}

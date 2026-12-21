@@ -1,0 +1,17 @@
+{
+  "bankName": "Mir Pay",
+  "senderNumbers": [
+    "ru.nspk.mirpay"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Сумма\\s+(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)[\\W\\s](?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\.(\\s(?<DATE>[\\d\\.]+)\\,\\s(?<TIME>[\\d\\:]+)\\.)?\\s+Карта\\s+Mir\\s+.*(?<CARD_CODE>\\d{4}).*"
+    }
+  ],
+  "tests": []
+}

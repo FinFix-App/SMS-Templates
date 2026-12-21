@@ -1,0 +1,44 @@
+{
+  "bankName": "БИНБАНК",
+  "senderNumbers": [
+    "BINBANK"
+  ],
+  "dateFormats": [
+    "dd-MM-yy",
+    "dd.MM.yy",
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(Покупка по карте|Pokupka po karte): \\*(?<CARD_CODE>\\d{4}) (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (Место|Mesto) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (Баланс|Balans): (?<BALANCE>\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка 2",
+      "operationType": "expenditure",
+      "regexp": "Pokupka \\*(?<CARD_CODE>\\d{4}); Uspeshno; Summa: (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}); Balans: (?<BALANCE>\\d+(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}); (?<SELLER>.*); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)"
+    },
+    {
+      "comment": "Списание с карты",
+      "operationType": "expenditure",
+      "regexp": "Списание с карты  MC  \\*(?<CARD_CODE>\\d{4}) (?<DATE>[\\d-]+) (?<TIME>[\\d\\:]+) Сумма (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) Место (?<SELLER>.*) Доступно всего (?<BALANCE>\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Пополнение карты \\*(?<CARD_CODE>\\d{4}): (?<NOTES>.*) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\. Баланс: (?<BALANCE>\\d+(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение 2",
+      "operationType": "from_cash",
+      "regexp": "Карта .*\\*(?<CARD_CODE>\\d{4})пополнена(?<DATE>[\\d-]+) (?<TIME>[\\d\\:]+) (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) Доступно всего (?<BALANCE>\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "Выдача наличных \\*(?<CARD_CODE>\\d{4}); Успешно; Сумма: (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); Баланс: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}); (?<NOTES>.*); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    }
+  ],
+  "tests": []
+}

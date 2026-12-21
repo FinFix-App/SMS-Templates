@@ -1,0 +1,17 @@
+{
+  "bankName": "Азиатско-Тихоокеанский Банк",
+  "senderNumbers": [
+    "ATB_Bank"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<NOTES>.*)\\sVidacha nalichnyh:\\s(?<VALUE>\\d+( \\d{3})*\\.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\sCard_N\\*{2}(?<CARD_CODE>\\d{4})\\s.*\\sBAL:(?<BALANCE>\\d+( \\d{3})*\\.\\d{2})\\s(?<DATE>[\\d-]+) (?<TIME>[\\d\\:]+)"
+    }
+  ],
+  "tests": []
+}

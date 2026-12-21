@@ -1,0 +1,27 @@
+{
+  "bankName": "Новиком Банк",
+  "senderNumbers": [
+    "NOVIKOM"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Изменение остатка (доход)",
+      "operationType": "income",
+      "regexp": "Izmenenie ostatka:\\s+(?<VALUE>\\+\\s?\\d+( \\d{3})?\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s+Card \\*\\*(?<CARD_CODE>\\d{4})\\s+BAL: (?<BALANCE>\\d+( \\d{3})?\\.\\d{2})\\s+(?<DATE>[\\d-]+) (?<TIME>[\\d:]+)"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<NOTES>Vydacha nalichnyh)\\:\\s+(?<VALUE>\\d+(\\s\\d{3})*\\.\\d{2})\\s+(?<VALUE_CURRENCY>\\D{3})\\s(.*)\\s+Card\\s\\*\\*(?<CARD_CODE>\\d{4})\\s+BAL:\\s(?<BALANCE>\\d+(\\s\\d{3})*\\.\\d{2})\\s+(?<DATE>[\\d-]+)\\s(?<TIME>[\\d:]+)"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(Oplata)\\:\\s+(?<VALUE>\\d+(\\s\\d{3})*\\.\\d{2})\\s+(?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\s+Card\\s\\*\\*(?<CARD_CODE>\\d{4})\\s+BAL:\\s(?<BALANCE>\\d+(\\s\\d{3})*\\.\\d{2})\\s+(?<DATE>[\\d-]+)\\s(?<TIME>[\\d:]+)"
+    }
+  ],
+  "tests": []
+}

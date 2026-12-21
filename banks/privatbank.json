@@ -1,0 +1,35 @@
+{
+  "bankName": "ПриватБанк",
+  "senderNumbers": [
+    "10060"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Оплата товаров/услуг",
+      "operationType": "expenditure",
+      "regexp": "(?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*(Oplata|uslug).*)\\s(?<CARD_CODE>\\d\\*\\d{2}) (?<TIME>[\\d\\:]+)\\sBal\\. (?<BALANCE>-?\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\s?.*"
+    },
+    {
+      "comment": "Пополнение наличными",
+      "operationType": "from_cash",
+      "regexp": "(?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}) (?<NOTES>Popolnenie nalichnymi.*)\\s(?<CARD_CODE>\\d\\*\\d{2}) (?<TIME>[\\d\\:]+)\\sBal\\. (?<BALANCE>-?\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\s?.*"
+    },
+    {
+      "comment": "Перевод со своей карты",
+      "operationType": "transfer",
+      "regexp": "(?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}) (?<NOTES>Perevod so svoei karty (?<CARD_CODE_FROM>\\d{2}\\*\\*\\d{2}).*)\\s(?<CARD_CODE>\\d\\*\\d{2}) (?<TIME>[\\d\\:]+)\\sBal\\. (?<BALANCE>-?\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\s?.*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "(?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}) (?<NOTES>Zachislenie.*)\\s(?<CARD_CODE>\\d\\*\\d{2}) (?<TIME>[\\d\\:]+)\\sBal\\. (?<BALANCE>-?\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\s?.*"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "\\d{5}\\*(?<CARD_CODE>\\d{4}): \\+(?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}), ost\\. (?<BALANCE>-?\\d+\\.\\d{2}); (?<NOTES>.*)"
+    }
+  ],
+  "tests": []
+}

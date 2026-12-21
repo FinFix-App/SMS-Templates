@@ -1,0 +1,28 @@
+{
+  "bankName": "Ингосстрах Банк",
+  "senderNumbers": [
+    "Ingobank",
+    "com.banksoyuz.artsofte"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Перевод СПБ",
+      "operationType": "income",
+      "regexp": "Перевод (по )?СБП (?<NOTES>от.*)\\. (Зачислено|Получено) (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "INGOBANK"
+    },
+    {
+      "comment": "Перевод СПБ в",
+      "operationType": "expenditure",
+      "regexp": "IBANK Перевод СБП в .* на (?<SELLER>.*)\\, сумма (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\..*",
+      "fixedCardCode": "INGOBANK"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Покупка (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\, \\*(?<CARD_CODE>\\d{4}) (?<SELLER>.*)\\. Баланс (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

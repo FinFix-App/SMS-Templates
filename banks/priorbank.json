@@ -1,0 +1,33 @@
+{
+  "bankName": "Приорбанк",
+  "senderNumbers": [
+    "Priorbank"
+  ],
+  "dateFormats": [
+    "dd-MM-yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Priorbank\\. Karta .\\*{3}(?<CARD_CODE>\\d{4})\\. (?<DATE>[\\d-]+) (?<TIME>[\\d:]+)\\. Oplata (?<VALUE>\\d+.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. Dostupno:(?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "Priorbank\\. Karta .\\*{3}(?<CARD_CODE>\\d{4})\\. (?<DATE>[\\d-]+) (?<TIME>[\\d:]+)\\. Zachislenie perevoda (?<VALUE>\\d+.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES>.*)\\. Dostupno:(?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление 2",
+      "operationType": "income",
+      "regexp": "Priorbank ([\\d/]+) ([\\d:]+)\\. Na vashu kartu zachisleno (?<VALUE>\\d+.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Dostupnaja summa: (?<BALANCE>-?\\d+.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "PRIOR"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Priorbank\\. Karta .\\*{3}(?<CARD_CODE>\\d{4})\\. (?<DATE>[\\d-]+) (?<TIME>[\\d:]+)\\. Nalichnye v bankomate (?<VALUE>\\d+.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES>.*)\\. Dostupno:(?<BALANCE>-?\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

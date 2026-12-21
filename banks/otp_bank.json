@@ -1,0 +1,47 @@
+{
+  "bankName": "ОТП Банк",
+  "senderNumbers": [
+    "OTP Bank",
+    "OTP_Bank",
+    "ru.otpbank.mobile"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "[\\d\\.\\s:]+. Карта \\*(?<CARD_CODE>\\d{4}) покупка -?(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1,3})\\.\\s?(?<SELLER>.*?)?\\.? (Доступно:?|Доступный кредит)? (?<BALANCE>\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{1,3}),?.*"
+    },
+    {
+      "comment": "Отмена покупки",
+      "operationType": "money_back",
+      "regexp": "Отмена: ([\\d\\.]+) ([\\d\\:]+)\\. Карта \\*+(?<CARD_CODE>\\d{4}) покупка \\-(?<VALUE>\\d+([\\s,.]\\d{3})*([\\.]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\. Доступный кредит (?<BALANCE>\\d+([\\s,]\\d{3})*([\\.]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Покупка на сумму",
+      "operationType": "expenditure",
+      "regexp": "([\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.\\sКарта\\s\\*(?<CARD_CODE>\\d{4})\\s+покупка\\sна\\sсумму\\s(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.\\sв\\s\\\"(?<SELLER>.*)\\\"\\.\\s+Доступно\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})\\.(\\s(?<NOTES>.*))?"
+    },
+    {
+      "comment": "Покупка на сумму",
+      "operationType": "expenditure",
+      "regexp": "Карта \\*+(?<CARD_CODE>\\d{4})\\s+покупка на сумму (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(\\s)?(?<VALUE_CURRENCY>\\D{1})\\.*"
+    },
+    {
+      "comment": "Покупка без даты и времени",
+      "operationType": "expenditure",
+      "regexp": "Карта\\s\\*(?<CARD_CODE>\\d{4})\\sпокупка\\s(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.\\s(?<SELLER>.*)\\.\\s+Доступно\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "(([\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.\\s)?Счет\\s\\*(?<CARD_CODE>\\d{4})\\s+зачисление(\\sна\\sсумму)?\\s(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.\\s+Доступно\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Списание на сумму",
+      "operationType": "expenditure",
+      "regexp": "(([\\d\\.]+)\\s+(?<TIME>[\\d\\:]+)\\.\\s)?Счет\\s\\*(?<CARD_CODE>\\d{4})\\s+списание\\s(на\\sсумму\\s)?(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.\\s+Доступно\\s(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    }
+  ],
+  "tests": []
+}

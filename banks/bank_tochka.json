@@ -1,0 +1,43 @@
+{
+  "bankName": "Банк Точка",
+  "senderNumbers": [
+    "BankTochka"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) .*Покупка по карте \\*(?<CARD_CODE>\\d{4}) на сумму (?<VALUE>\\d+( \\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) в (?<SELLER>.*)\\. Сейчас на счёте (?<BALANCE>\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Поступление на счет",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) .*на счёт .*\\d*(?<CARD_CODE>\\d{4}) пришло (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*)\\. Сейчас на счёте (?<BALANCE>\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) .*Снятие с карты \\*(?<CARD_CODE>\\d{4}) на сумму (?<VALUE>\\d+( \\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\..*Сейчас на счёте (?<BALANCE>\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Покупка без даты",
+      "operationType": "expenditure",
+      "regexp": "Покупка на (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) в (?<SELLER>.*)\\. Карта \\*(?<CARD_CODE>\\d{4})\\. Остаток (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Снятие наличных без даты",
+      "operationType": "to_cash",
+      "regexp": "Снятие (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Карта \\*(?<CARD_CODE>\\d{4})\\. Остаток (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Поступление",
+      "operationType": "income",
+      "regexp": "Вам пришло (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) от (?<NOTES>.*)\\. Остаток: (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "ТОЧКА"
+    }
+  ],
+  "tests": []
+}

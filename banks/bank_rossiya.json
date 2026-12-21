@@ -1,0 +1,42 @@
+{
+  "bankName": "Банк Россия",
+  "senderNumbers": [
+    "ABR"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(?<TIME>[\\d:]+) (?<DATE>[\\d\\.]+)\\sКарта \\*{2}(?<CARD_CODE>\\d{4})\\sПокупка (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\sДоступно.*\\s\\(баланс счета: (?<BALANCE>-?\\d+\\.\\d{2})\\)[\\s\\S.]*"
+    },
+    {
+      "comment": "Покупка (без баланса)",
+      "operationType": "expenditure",
+      "regexp": "(?<TIME>[\\d:]+) (?<DATE>[\\d\\.]+)\\sКарта \\*{2}(?<CARD_CODE>\\d{4})\\sПокупка (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\sДоступно (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    },
+    {
+      "comment": "Оплата услуг",
+      "operationType": "expenditure",
+      "regexp": "i.abr.ru\\sIspolnena operatsiya\\s(?<NOTES>Oplata uslug) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}).*\\sSo scheta \\d{5}\\*{3}(?<CARD_CODE>\\d{5})\\sDostupniy ostatok: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "(?<TIME>[\\d:]+) (?<DATE>[\\d\\.]+)\\s(Karta|Карта) \\*{2}(?<CARD_CODE>\\d{4})\\s(Popolnenie|Пополнение) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})(\\sДоступно (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}))?[\\s\\S.]*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<TIME>[\\d:]+) (?<DATE>[\\d\\.]+)\\s(Karta|Карта) \\*{2}(?<CARD_CODE>\\d{4})\\sСнятие наличных (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES>.*)(\\sДоступно (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}))?[\\s\\S.]*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d\\.]+)\\s+.*(?<CARD_CODE>\\d{4})\\s+Зачисление (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})?[\\s\\S.]*"
+    }
+  ],
+  "tests": []
+}

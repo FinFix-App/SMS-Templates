@@ -1,0 +1,17 @@
+{
+  "bankName": "Гутабанк",
+  "senderNumbers": [
+    "GUTABANK"
+  ],
+  "dateFormats": [
+    "yyyy-MM-dd"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Card \\d{4}\\**(?<CARD_CODE>\\d{4});Summa: (?<VALUE>\\d+( \\d{3})*(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3});Data: (?<DATE>[\\d-]+) (?<TIME>[\\d\\:]+);Mesto: (?<NOTES>.*);Ostatok (?<BALANCE>-?\\d+( \\d{3})*(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

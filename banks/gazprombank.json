@@ -1,0 +1,173 @@
+{
+  "bankName": "Газпромбанк",
+  "senderNumbers": [
+    "Telecard",
+    "ru.gazprombank.android.mobilebank.app",
+    "Gazprombank"
+  ],
+  "dateFormats": [
+    "dd.MM.yy",
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "Telecard; \\D{4}(?<CARD_CODE>\\d{4}); (?<NOTES>Oplata.*|Predauth); Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+); (?<SELLER>.*); dostupno: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) -(?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1,3}) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1,3}).*"
+    },
+    {
+      "comment": "Отмена оплаты",
+      "operationType": "money_back",
+      "regexp": "Telecard; \\D{4}(?<CARD_CODE>\\d{4}); (?<NOTES>OTMENA); Oplata; Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+); (?<SELLER>.*); dostupno: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Telecard; \\D{4}(?<CARD_CODE>\\d{4}); (?<NOTES>Snyatie nalichnih); Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+); .*; dostupno: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "from_cash",
+      "regexp": "Telecard; \\D{4}(?<CARD_CODE>\\d{4}); (?<NOTES>Cash-in); Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+); .*; dostupno: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "Telecard; \\D{4}(?<CARD_CODE>\\d{4});(\\D{4}.*;)* (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+); (?<NOTES>Zachislenie); (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); dostupno: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Перевод на карту",
+      "operationType": "expenditure",
+      "regexp": "Telecard; \\D{4}(?<CARD_CODE>\\d{4}); Perevod; Summa (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<NOTES2>komissiya): (?<VALUE2>\\d+(\\.\\d{1,2})?).*; (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+); (?<NOTES>.*); dostupno: (?<BALANCE>-?\\d*(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Перевод по произвольным реквизитам",
+      "operationType": "expenditure",
+      "regexp": "(?<NOTES>Перевод по произвольным реквизитам) c карты \\*(?<CARD_CODE>\\d{4}) от (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+), код авторизации.*, на сумму: (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Средства перечислены по указанным Вами реквизитам"
+    },
+    {
+      "comment": "Списание с карты",
+      "operationType": "expenditure",
+      "regexp": "Списано с карты \\*(?<CARD_CODE>\\d{4}); (?<DATE>[\\d\\.]+); (?<NOTES>.*); Сумма платежа (?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Зачисление рус",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) (Зачисление.*) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})(( ([\\d\\.]+) (?<TIME>[\\d\\:]+))?| (?<NOTES>.*)) Доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Погашение задолженности",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) ([\\d\\:]+) Оплата (?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1,3}) (?<NOTES>.*ZADOLJENNOSTI) Доступно (?<BALANCE>-?\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1,3}).*"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4})(|\\s([\\d\\:]+)) (Покупка|Оплата) (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1,3}) (?<SELLER>.*) Доступно (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1,3}).*"
+    },
+    {
+      "comment": "Снятие наличных рус",
+      "operationType": "to_cash",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) (?<TIME>[\\d\\:]+) Снятие (?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*) Доступно (?<BALANCE>\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Перевод C2C",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4})\\s(([\\d\\:]+)\\s)?Перевод\\s(?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s(?<SELLER>.*)\\sДоступно\\s(?<BALANCE>\\.?\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод",
+      "operationType": "expenditure",
+      "regexp": "Перевод\\sна\\sсумму\\s(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>\\D{1})\\.?\\sс\\sкарты\\s\\*(?<CARD_CODE>\\d{4})\\s(?<NOTES>.*)\\.(\\s+Сейчас)?\\s+[Дд]оступно\\s(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Снятие наличных 2",
+      "operationType": "to_cash",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Снятие (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*) Доступно (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод по номеру телефона \\ между карт",
+      "operationType": "income",
+      "regexp": "\\*?(?<CARD_CODE>\\d{4}) Получен перевод (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*) Доступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Начисление (cash-back)",
+      "operationType": "income",
+      "regexp": "По карте \\*(?<CARD_CODE>\\d{4}) произведено начисление (?<NOTES>.*) в размере (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "from_cash",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Внесение (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*) Доступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод от частного лица",
+      "operationType": "income",
+      "regexp": "Перевод (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*) Доступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "TELECARD"
+    },
+    {
+      "comment": "Возврат покупки",
+      "operationType": "money_back",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Возврат (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (по операции|от) (?<SELLER>.*) (?<NOTES>от.*|поступит.*)"
+    },
+    {
+      "comment": "Возврат покупки",
+      "operationType": "money_back",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Пополнение (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*)"
+    },
+    {
+      "comment": "Партнерский кешбек",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Начислен партнерский (?<NOTES>.*) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Списание с карты",
+      "operationType": "expenditure",
+      "regexp": "(Списание с карты\\s+)?Перевод с карты \\*(?<CARD_CODE>\\d{4})( в другой банк)? на сумму (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. Сейчас доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Перевод на карту",
+      "operationType": "income",
+      "regexp": "(Пополнение карты\\s+)?Зачислен перевод на карту \\*?(?<CARD_CODE>\\d{4})( с вашего счета)? на сумму (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. Сейчас доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Оплата через SBP",
+      "operationType": "expenditure",
+      "regexp": "Оплата (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>[^\\s]*).*",
+      "fixedCardCode": "TELECARD"
+    },
+    {
+      "comment": "Отмена покупки",
+      "operationType": "money_back",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) (?<NOTES>Отмена)(\\: Оплата)? (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*) Доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Оплата на сумму / Перевод между картами",
+      "operationType": "expenditure",
+      "regexp": "(Оплата( на сумму)?|Перевод между картами)( на сумму)? (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>\\D{1})\\.?( в (?<SELLER>.*))? с карты \\*(?<CARD_CODE>\\d{4})\\.\\s+(Сейчас )?[Дд]оступно (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Зачислен перевод на сумму (между картами)",
+      "operationType": "income",
+      "regexp": "(Зачислен перевод|Перевод со счета) на сумму (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\. (на карту|по номеру карты) \\*(?<CARD_CODE>\\d{4})( между картами)?\\. Сейчас доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Получен перевод через СБП bи по номеру телефона",
+      "operationType": "income",
+      "regexp": "Получен перевод (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>\\D{1})\\.? от (?<NOTES>.*) (через СБП|по номеру телефона)\\.( Сейчас)? [Дд]оступно (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "TELECARD"
+    },
+    {
+      "comment": "Снятие наличных на сумму",
+      "operationType": "to_cash",
+      "regexp": "Снятие наличных на сумму (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) с карты \\*(?<CARD_CODE>\\d{4})\\. Доступно (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    }
+  ],
+  "tests": []
+}

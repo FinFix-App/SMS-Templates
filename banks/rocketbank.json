@@ -1,0 +1,16 @@
+{
+  "bankName": "РокетБанк",
+  "senderNumbers": [
+    "RocketBank"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "−(?<VALUE>\\d+(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).\\s(?<SELLER>.*)\\sДоступно: (?<BALANCE>-?\\d+(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "ROCKET"
+    }
+  ],
+  "tests": []
+}

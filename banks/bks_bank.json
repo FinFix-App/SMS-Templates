@@ -1,0 +1,85 @@
+{
+  "bankName": "БКС Банк",
+  "senderNumbers": [
+    "BCS Bank",
+    "BCSBank"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(Покупка|Pokupka SUMMA:)\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\s+(Карта\\s|KARTA)\\*{4}(?<CARD_CODE>\\d{4})\\s+(?<SELLER>.*)\\,\\s+(Баланс|DOSTUPNO:)\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3})((\\,\\s+|\\s+)((?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d:]+).*)|)"
+    },
+    {
+      "comment": "Перевод через СБП",
+      "operationType": "expenditure",
+      "regexp": "Vypolnen perevod cherez SBP (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) so scheta \\*(?<CARD_CODE>\\d{4})\\. Polychatel: (?<SELLER>.*)\\. DOSTUPNO: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) (?<NOTES>.*)"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Зачисление (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Доступно: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Платёж",
+      "operationType": "expenditure",
+      "regexp": "Статус заявки: Выполнен, платеж: \\\"(?<SELLER>.*)\\\", сумма: (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>\\D{3})(\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)|).*",
+      "fixedCardCode": "BCSBANK"
+    },
+    {
+      "comment": "Снятие налички",
+      "operationType": "to_cash",
+      "regexp": "Выдача наличных (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) Карта \\*{4}(?<CARD_CODE>\\d{4}) (?<NOTES>.*) Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}), (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "Zachisleno (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) na tekushhij schet \\*(?<CARD_CODE>\\d{4})\\. DOSTUPNO: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) (?<NOTES>.*)"
+    },
+    {
+      "comment": "Зачисление через SPB",
+      "operationType": "income",
+      "regexp": "Zachisleno cherez SBP \\\\ (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) na schet \\*(?<CARD_CODE>\\d{4})\\. Otpravitel: (?<NOTES>.*)\\. DOSTUPNO: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Перевод в другой банк",
+      "operationType": "expenditure",
+      "regexp": "Vypolnen perevod v drugoj bank (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) s tekushhego scheta \\*(?<CARD_CODE>\\d{4})\\. DOSTUPNO: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) (?<NOTES>.*)"
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "from_cash",
+      "regexp": "Popolnenie scheta karty SUMMA: (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) KARTA\\*{4}(?<CARD_CODE>\\d{4}) DOSTUPNO: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+).*"
+    },
+    {
+      "comment": "Перевод / Внешний перевод",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) Списание\\. (?<NOTES>Перевод|Внешний перевод) (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Доступно: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})((\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*)|.*)"
+    },
+    {
+      "comment": "Перевод через СБП",
+      "operationType": "expenditure",
+      "regexp": "Выполнен перевод через СБП (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) со счета \\*(?<CARD_CODE>\\d{4})\\. Получатель: (?<SELLER>.*)\\, Банк: (?<NOTES>.*)\\. Доступно: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Отмена перевода через СБП",
+      "operationType": "money_back",
+      "regexp": "Отмена перевода через СБП (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) со счета \\*(?<CARD_CODE>\\d{4})\\. Получатель: (?<SELLER>.*)\\. ДОСТУПНО: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) (?<NOTES>.*)"
+    },
+    {
+      "comment": "Перевод",
+      "operationType": "expenditure",
+      "regexp": "Списание\\.\\s+(?<NOTES>Перевод)\\s+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{3})\\.\\s+Счет\\s+\\*(?<CARD_CODE>\\d{4})\\.\\s+Доступно:\\s+(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Успешная покупка по СБП",
+      "operationType": "expenditure",
+      "regexp": "Успешная покупка (?<NOTES>.*) Сумма: (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) , Доступно (?<BALANCE>\\d+([\\s\\.\\,]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})",
+      "fixedCardCode": "BCSBANK"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,15 @@
+{
+  "bankName": "Сбербанк Украина",
+  "senderNumbers": [
+    "SBERBANK_RF"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "([\\d/]+) (?<TIME>[\\d\\:]+)\\sOplata=(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sKarta \\d{4}-(?<CARD_CODE>\\d{4})\\s(?<SELLER>.*)\\sOstatok=(?<BALANCE>-?\\d+(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})\\.[\\s\\S]*"
+    }
+  ],
+  "tests": []
+}

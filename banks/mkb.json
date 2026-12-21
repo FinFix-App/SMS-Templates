@@ -1,0 +1,73 @@
+{
+  "bankName": "Московский Кредитный Банк",
+  "senderNumbers": [
+    "MKB",
+    "ru.mkb.mobile"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "MKB: (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) \\d\\*(?<CARD_CODE>\\d{4}) POKUPKA: (?<VALUE>\\d+( \\d{3})*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}),? (?<SELLER>.*)\\. [Bb]alance: (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Платеж по карте",
+      "operationType": "expenditure",
+      "regexp": "MKB-SMS: (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) (?<NOTES>Sovershen platezh po karte) \\*{4}(?<CARD_CODE>\\d{4}) na summu (?<VALUE>\\d+([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) Balance: (?<BALANCE>-?\\d+([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Пополнение в терминале",
+      "operationType": "from_cash",
+      "regexp": "MKB: (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) \\d\\*(?<CARD_CODE>\\d{4}) POPOLNENIE: (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}), (?<NOTES>.*)\\. balance: (?<BALANCE>-?\\d+(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})\\..*"
+    },
+    {
+      "comment": "Покупка рус",
+      "operationType": "expenditure",
+      "regexp": "Карта\\*(?<CARD_CODE>\\d{4}) Покупка (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*) Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Списание с карты",
+      "operationType": "expenditure",
+      "regexp": "Карта \\*(?<CARD_CODE>\\d{4}) Списание (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Пополнение карты",
+      "operationType": "income",
+      "regexp": "Карта \\*(?<CARD_CODE>\\d{4}) Пополнение (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Проценты и пополнение на накопительный счёт",
+      "operationType": "income",
+      "regexp": "(Начислены проценты|Пополнение) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. по Накопительному счету \\*(?<CARD_CODE>\\d{4})\\. Баланс: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})\\."
+    },
+    {
+      "comment": "Списание по счёту",
+      "operationType": "expenditure",
+      "regexp": "Списание (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\.по Накопительному счету \\*(?<CARD_CODE>\\d{4})\\. Баланс: (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})\\."
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "from_cash",
+      "regexp": "Карта\\*(?<CARD_CODE>\\d{4}) Пополнение (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*) Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    },
+    {
+      "comment": "Оплата \\ Перевод через СБП",
+      "operationType": "expenditure",
+      "regexp": "Счет \\*?(?<CARD_CODE>\\d{4}) (Успешная оплата|Успешный перевод|Оплата|Перевод) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)( (?<NOTES>.*))? Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Оформлена отмена покупки",
+      "operationType": "money_back",
+      "regexp": "Карта\\*(?<CARD_CODE>\\d{4}) (?<NOTES>.*) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*)"
+    },
+    {
+      "comment": "Пополнение через СБП",
+      "operationType": "income",
+      "regexp": "Счет \\*(?<CARD_CODE>\\d{4}) Успешное пополнение (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<NOTES>.*\\.).* (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) SBP Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,92 @@
+{
+  "bankName": "МТС Банк",
+  "senderNumbers": [
+    "MTS-Bank",
+    "MTSBank",
+    "ru.mts.money",
+    "ru.lewis.dbo"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Перевод на карту",
+      "operationType": "income",
+      "regexp": "(Перевод на карту .{2}|Perevod na kartu) \\*(?<CARD_CODE>\\d{4}); [\\d\\.]* [\\d:]*; (?<NOTES>.*); (?<VALUE>\\d+( \\d{3})*,\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (Остаток|Ostatok): (?<BALANCE>\\d+( \\d{3})*,\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Приход по счету карты",
+      "operationType": "income",
+      "regexp": "(Приход по счету карты|Prihod po schetu karty)( .{2})? \\*(?<CARD_CODE>\\d{4})(;|) (?<VALUE>\\d{1,3}([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})(;|) (Остаток|Ostatok|Limit|Лимит): (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(Оплата|Oplata)( .{2})? \\*(?<CARD_CODE>\\d{4})(;|) ([\\d\\.]+) ([\\d:]+)(;|) (?<SELLER>[^\\;]*?)(;|) (?<VALUE>\\d{1,3}([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})(;|) (Остаток|Ostatok|Limit): (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Комиссия СМС",
+      "operationType": "expenditure",
+      "regexp": "Списание комиссии (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>за .*) по карте \\d{4}\\*{3}(?<CARD_CODE>\\d{4})\\. (?<SELLER>.*)"
+    },
+    {
+      "comment": "Поступление на счет",
+      "operationType": "income",
+      "regexp": "ПАО \"МТС-Банк\"уведомляет о поступлении на счет [\\d\\*]*(?<CARD_CODE>\\d{4}) (?<VALUE>\\d+(,\\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) .*; Остаток: (?<BALANCE>\\d+(,\\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(Наличные|Nalichnye)( .{2})? \\*(?<CARD_CODE>\\d{4})(;|) ([\\d\\.]+) ([\\d:]+)(;|) (?<NOTES>[^\\;]*?)(;|) (?<VALUE>\\d{1,3}([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})(;|) (Остаток|Ostatok|Limit): (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Пополнение (наличных)",
+      "operationType": "from_cash",
+      "regexp": "Пополнение .{2} \\*(?<CARD_CODE>\\d{4}); [\\d\\.]* [\\d:]*; (?<VALUE>\\d+( \\d{3})*,\\d{2}) (?<VALUE_CURRENCY>\\D{3}); Остаток: (?<BALANCE>\\d+( \\d{3})*,\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Перевод со счета на карту",
+      "operationType": "transfer",
+      "regexp": "ПАО \"МТС-Банк\"уведомляет о переводе со счета [\\d\\*]*(?<CARD_CODE_FROM>\\d{4}) на карту [\\d\\D\\s]*(?<CARD_CODE>\\d{4}): (?<VALUE>\\d+(,\\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); Остаток: (?<BALANCE>\\d+(,\\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)"
+    },
+    {
+      "comment": "Зачислен кешбек",
+      "operationType": "income",
+      "regexp": "На карту \\*(?<CARD_CODE>\\d{4}) зачислен (?<NOTES>к[еэ]шбэк за прошлую неделю) (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){1,3}).*"
+    },
+    {
+      "comment": "Отмена оплаты",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Otmena oplaty|Отмена оплаты)( .{2})? \\*(?<CARD_CODE>\\d{4})(;|) ([\\d\\.]+) ([\\d:]+)(;|) (?<SELLER>[^\\;]*?)(;|) (?<VALUE>\\d{1,3}([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})(;|) (Остаток|Ostatok|Limit): (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Отмена оплаты",
+      "operationType": "money_back",
+      "regexp": "(?<NOTES>Otmena oplaty) (?<VALUE>\\d{1,3}([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*)\\s+(Остаток|Ostatok): (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\;( .*)? \\*(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Поступление через Систему быстрых платежей",
+      "operationType": "income",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (Вам поступил перевод|Vam postupil perevod) (?<VALUE>\\d+([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})([\\.,]|) (через Систему быстрых платежей|cherez Sistemu bystryh platezhej)(\\.|) (Отправитель|Otpravitel')(\\:|) (?<NOTES>.*)",
+      "fixedCardCode": "MTS-Bank"
+    },
+    {
+      "comment": "Поступление через СПБ",
+      "operationType": "income",
+      "regexp": "Поступление (?<VALUE>\\d+([\\.\\s\\,]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. (?<NOTES>.*)\\.",
+      "fixedCardCode": "MTS-Bank"
+    },
+    {
+      "comment": "Оплата 2",
+      "operationType": "expenditure",
+      "regexp": "(Оплата|Oplata)\\s+(?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s*(?<VALUE_CURRENCY>RUB|₽|[A-Z]{3})\\s*[\\,\\.]?\\s*(?<SELLER>.*?)[\\s\\,\\.]*\\s*(Лимит|Остаток|Ostatok)\\:\\s*(?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s*(?<BALANCE_CURRENCY>RUB|₽|[A-Z]{3})\\s*[\\;\\,]\\s*(?:.*?)\\*(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Перевод системой быстрых платежей",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (Успешный перевод|Uspeshnyj perevod) (?<VALUE>\\d+([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})([\\.,]|) (со счета|so scheta) (?<CARD_CODE>\\d{4}) (через Систему быстрых платежей|cherez Sistemu bystryh platezhej)(\\.|) (Получатель|Poluchatel')(\\:|) (?<NOTES>.*)"
+    }
+  ],
+  "tests": []
+}

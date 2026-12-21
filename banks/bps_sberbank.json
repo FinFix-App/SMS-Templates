@@ -1,0 +1,54 @@
+{
+  "bankName": "БПС-Сбербанк",
+  "senderNumbers": [
+    "BPSSBERBANK",
+    "1223"
+  ],
+  "dateFormats": [
+    "dd.MM.yy",
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "OPLATA (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4}) DATA (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) ACODE \\d{6} (?<SELLER>.*) OSTATOK (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Оплата 2",
+      "operationType": "expenditure",
+      "regexp": "Oplata (?<VALUE>\\d+(\\s\\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) Kartoi #(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:\\.]+) Acode \\d+;( Mesto:)?( Mesto:) (?<SELLER>.*); Ostatok: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "(?<NOTES>ZACHISLENIE) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4})"
+    },
+    {
+      "comment": "Зачисление 2",
+      "operationType": "income",
+      "regexp": "CREDIT (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4}) DATA (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (?<NOTES>.*) OSTATOK (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Popolnenie (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) Karty #(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+) Acode \\d+; (?<NOTES>.*); Ostatok: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение 2",
+      "operationType": "income",
+      "regexp": "Balans Vashei Karty #(?<CARD_CODE>\\d{4}) popolnilsya na (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); Ostatok: (?<BALANCE>\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "NALICHNYE (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4}) DATA (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) ACODE \\d{6} (?<NOTES>.*)"
+    },
+    {
+      "comment": "Зачисление 2",
+      "operationType": "income",
+      "regexp": "Zachislenie (?<VALUE>\\d+([\\s,.]\\d{3})*([\\.]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) Karta #(?<CARD_CODE>\\d{4}); Ostatok: (?<BALANCE>\\d+([\\s,]\\d{3})*([\\.]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

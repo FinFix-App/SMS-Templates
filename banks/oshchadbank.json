@@ -1,0 +1,17 @@
+{
+  "bankName": "Ощадбанк",
+  "senderNumbers": [
+    "Oschadbank"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\sCard:\\d{4}-(?<CARD_CODE>\\d{4})\\s+Sum:-?(?<VALUE>\\d+( \\d{3})*\\.\\d{1,2}) (?<VALUE_CURRENCY>\\D{3})\\s(M=(?<SELLER>.*))?(?<NOTES>.*)?\\sBalance=(?<BALANCE>-?\\d+(\\.\\d{1,2})) (?<BALANCE_CURRENCY>\\D{3})[\\s\\S]*"
+    }
+  ],
+  "tests": []
+}

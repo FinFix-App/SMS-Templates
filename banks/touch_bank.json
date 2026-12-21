@@ -1,0 +1,17 @@
+{
+  "bankName": "Touch Bank",
+  "senderNumbers": [
+    "Touch Bank"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka. Karta \\*?(?<CARD_CODE>\\d{4})\\. Summa (?<VALUE>\\d+(\\.\\d{2})?)\\s?(?<VALUE_CURRENCY>\\D{3})\\. (?<SELLER>.*)\\. (?<DATE>[\\d\\.]+),? (?<TIME>[\\d:]+)\\. Dostupno (?<BALANCE>-?\\d+(\\.\\d{2})?)\\s?(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,22 @@
+{
+  "bankName": "Банк инноваций и развития",
+  "senderNumbers": [
+    "BID_Bank"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка - авторизация",
+      "operationType": "expenditure",
+      "regexp": "Avtorizacija: .*N: \\*(?<CARD_CODE>\\d{4})( na summu|; SUM): -(?<VALUE>\\d+(,\\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<SELLER>.*); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)[^;]*(; dostupnyj ostatok: (?<BALANCE>-?\\d+(,\\d{3})\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}))?"
+    },
+    {
+      "comment": "Покупка - изменение лимита",
+      "operationType": "expenditure",
+      "regexp": "Izmenenie limita: .*N: \\*(?<CARD_CODE>\\d{4}), -(?<VALUE>\\d+(,\\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); novyj limit: (?<BALANCE>-?\\d+(,\\d{3})\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*"
+    }
+  ],
+  "tests": []
+}

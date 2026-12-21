@@ -1,0 +1,48 @@
+{
+  "bankName": "QIWI",
+  "senderNumbers": [
+    "QIWIWallet"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Oplata po karte \\d{4}\\*{4}(?<CARD_CODE>\\d{4}) SUM: (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).*BAL: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<SELLER>.*)"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "income",
+      "regexp": "(Ваш QIWI Кошелек пополнен на|Postuplenie na summu) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "QIWI"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "Оплата с \\d{4}\\*{4}(?<CARD_CODE>\\d{4}) на (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}).*\\. Баланс: (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<SELLER>.*)"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Kod: \\d{6}\\. Operaciya v (?<SELLER>.*)\\, summa (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\, karta \\d{6}\\*{6}(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "Oplata\\. Kod: \\d{4}\\. Summa: (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Poluchatel: (.*\\/\\/)?(?<SELLER>.*)\\.\\s.*",
+      "fixedCardCode": "QIWI"
+    },
+    {
+      "comment": "Покупка или перевод частнику",
+      "operationType": "expenditure",
+      "regexp": "Kod operacii v (?<SELLER>.*) na (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) \\(karta \\d{6}\\*{6}(?<CARD_CODE>\\d{4})\\)\\:.*"
+    },
+    {
+      "comment": "Заказ карты",
+      "operationType": "expenditure",
+      "regexp": "Akkaunt: \\d{11} summa: (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}). Poluchatel: (?<SELLER>.*)\\. Kod:.*",
+      "fixedCardCode": "QIWI"
+    }
+  ],
+  "tests": []
+}

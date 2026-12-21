@@ -1,0 +1,15 @@
+{
+  "bankName": "Девон-Кредит",
+  "senderNumbers": [
+    "DevonCredit"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Удержано, оплата",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}) (?<NOTES>Удержано|Оплата|Oplata) (?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3}|\\D)\\s(Остаток|Ostatok) (?<BALANCE>-?\\d+( \\d{3})*(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3}|\\D)\\s(?<SELLER>.*\\s)?[\\d\\:]+ [\\d\\.]+[\\s\\S.]*"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,303 @@
+{
+  "bankName": "Банк ВТБ",
+  "senderNumbers": [
+    "VTB24",
+    "BonusVTB24",
+    "VTB_BMoskvy",
+    "VTB",
+    "VTBBANK",
+    "ru.vtb24.mobilebanking.android"
+  ],
+  "dateFormats": [
+    "dd.MM.yy",
+    "dd.MM.yyyy",
+    "dd/MM/yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата покупки/списание",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): (Oplata|(?<NOTES>spisanie)) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3});(?<SELLER>.*);( data:)?\\s*(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,)\\s*dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "VTBInfo\\s.*(?<CARD_CODE>\\d{4})\\s(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)\\sPOKUPKA\\s(?<VALUE>\\d+(,\\d{3})?(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3})\\s(?<SELLER>.*)\\sDOSTUPNO: (?<BALANCE>-?\\d+(,\\d{3})?(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})[\\s\\S.]*"
+    },
+    {
+      "comment": "Оплата СМС-пакета",
+      "operationType": "expenditure",
+      "regexp": "(Karta|Schet) \\*(?<CARD_CODE>\\d{4}): (?<NOTES>oplata SMS.*) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+).*"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): zachislenie (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<NOTES>.*); (data: )?(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,) dostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Поступление заработной платы на счет",
+      "operationType": "income",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): (?<NOTES>postuplenie zarabotnoy plati)\\s?(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,) [Dd]ostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Поступление заработной платы на карту",
+      "operationType": "income",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}):.*(?<NOTES>postuplenie zarabotnoy plati)\\s?(?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\.\\s*[Dd]ostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Поступление (кэшбэк)",
+      "operationType": "income",
+      "regexp": "(Schet|Счет) \\*(?<CARD_CODE>\\d{4}): (postuplenie|поступление)(| \\.) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3});(\\s(?<NOTES>.*))? (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,)\\s*([Dd]ostupno|Доступно) (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): (?<NOTES>snyatie( nalichnih)?) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3});.*;\\s*(data: )?(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,)\\s*dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Внесение наличных",
+      "operationType": "from_cash",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): (vnesenie( nalichnih)?) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3});(?<NOTES>.*);(|\\s)(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,)(|\\s)dostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Погашение кредита",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): snyatie sredstv (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<NOTES>.*);( data:)? (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,) dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Увеличение баланса",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Uvelichen balans scheta karti) \\*(?<CARD_CODE>\\d{4}) na (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3})\\. Dostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Увеличение баланса 2",
+      "operationType": "income",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): (?<NOTES>uvelichen balans scheta) na (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Уменьшение баланса",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): (?<NOTES>umenshen balans scheta) na (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); dostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание со счета",
+      "operationType": "expenditure",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): (?<NOTES>spisanie) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d/]+|[\\d\\.]+) (?<TIME>[\\d\\:]+); dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание со счета с получателем",
+      "operationType": "expenditure",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): (?<NOTES>spisanie) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3});poluchatel (?<SELLER>.*);\\s*(?<DATE>[\\d/]+|[\\d\\.]+) (?<TIME>[\\d\\:]+);\\s*dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание со счета с детализацией",
+      "operationType": "expenditure",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): spisanie (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3});(?<NOTES>.*) (?<DATE>[\\d/]+|[\\d\\.]+) (?<TIME>[\\d\\:]+);\\s*dostupno (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Оплата покупки,списание",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4})(:|)\\s(Spisanie,|Pokupka,|[O,o]plata|(?<NOTES>Beznalichnoe spisanie|spisanie komissii za oplatu proezda|spisanie komissii))\\s(-|)(?<VALUE>\\d+(\\.\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3})(;|\\s)(za uslugu Beznalichnoj oplaty.*\\s|(?<SELLER>.*)(;|\\s)|)(?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+)(\\s|,)(MSK Ostatok|dostupno)\\s(?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание комиссии 2",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) (?<NOTES>spisanie komissii -?(?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}).*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) MSK Ostatok (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание по счету",
+      "operationType": "expenditure",
+      "regexp": "Spisanie po schetu (?<CARD_CODE>\\d{4}); (?<NOTES>.*); Summa:(?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); Ostatok: (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Пополнение наличными",
+      "operationType": "from_cash",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) Popolnenie, (?<VALUE>\\d+00\\.00) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>ATM.*)? (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*Ostatok (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение, другие зачисления",
+      "operationType": "income",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) ((Beznalichnoe )?[pP]opolnenie,?|drugie zachislenija) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3})(?<NOTES>.*)? (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*Ostatok (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Кешбэк",
+      "operationType": "income",
+      "regexp": "Vam zachislen CashBack.*Karta (?<CARD_CODE>\\d{4})\\. (?<NOTES>.*): (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Выдача наличных",
+      "operationType": "to_cash",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) (?<NOTES>vydacha nalichnyh) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) .* (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*Ostatok (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Отмена покупки",
+      "operationType": "money_back",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) (?<NOTES>Otmena pokupki), (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*Ostatok (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Поступление на счет от ...",
+      "operationType": "income",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): (postuplenie|postuplenie ot (?<NOTES>.*)) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)(;|,)\\s*[Dd]ostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Перевод между счетами картами",
+      "operationType": "expenditure",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): spisanie (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3});(|(?<NOTES>.*);)(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+);dostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление 2",
+      "operationType": "income",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}): zachislenie (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3});(?<NOTES>.*);(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+),dostupno (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание со счета с/и без баланса /C2C",
+      "operationType": "expenditure",
+      "regexp": "(Schet|Karta) \\*(?<CARD_CODE>\\d{4}): spisanie (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})(\\;(?<NOTES>perevod|Card2Card|perevod mezhdu schetami\\/kartami)|);(?<DATE>[\\d\\.]+)\\s(?<TIME>[\\d\\:]+)($|[;,]dostupno\\s(?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}))"
+    },
+    {
+      "comment": "Поступление по счету",
+      "operationType": "income",
+      "regexp": "Postuplenie po schetu (?<CARD_CODE>\\d{4});.*Summa:(?<VALUE>\\d+\\.\\d{1,2}) (?<VALUE_CURRENCY>\\D{3}); Ostatok: (?<BALANCE>-?\\d+\\.\\d{1,2}) (?<BALANCE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Кешбек 2",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Vam zachislen CashBack.*): (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}). Karta (?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) Spisanie, (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*Ostatok (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание комиссии за смс",
+      "operationType": "expenditure",
+      "regexp": "Karta \\*(?<CARD_CODE>\\d{4}) (?<NOTES>Spisanie komissii za SMS informirovanie.*) -(?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+).*Ostatok (?<BALANCE>-?\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание за SMS пакет",
+      "operationType": "expenditure",
+      "regexp": "Schet \\*(?<CARD_CODE>\\d{4}): spisanie (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3});(?<NOTES>.*)"
+    },
+    {
+      "comment": "Оплата, списание",
+      "operationType": "expenditure",
+      "regexp": "Карта \\*(?<CARD_CODE>\\d{4}): (Оплата|списание) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<SELLER>.*?); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+), [Дд]оступно (?<BALANCE>\\d+(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Оплата (перевод СБП) SMS и Push",
+      "operationType": "expenditure",
+      "regexp": "(Оплата|Oplata|Spisanie|Перевод) (СБП)?\\s?(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1})\\s+(Счет|Карта|Karta)\\s?\\*(?<CARD_CODE>\\d{4})\\.?( (?<SELLER>.*[^\\.])\\.?)?\\s+(Баланс|Balans) (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{3}|\\D{1}) (?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Поступление от",
+      "operationType": "income",
+      "regexp": "Счет \\*(?<CARD_CODE>\\d{4}): (поступление|поступление (?<NOTES>от.*)\\.) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<TIME>[\\d\\:]+); [Дд]оступно (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачисление средств",
+      "operationType": "income",
+      "regexp": "(Zachislenie|Postuplenie|Поступление) (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(Karta|Schet|Счет) \\*(?<CARD_CODE>\\d{4})\\s(|(?<NOTES>.*)\\s+)(Balans|Баланс) (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(Snyatie|Снятие) (?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\s+(Karta|Schet|Счет|Карта)(\\s|)\\*(?<CARD_CODE>\\d{4})\\s(|(?<NOTES>.*)\\s+)(Balans|Баланс) (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3}) (?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Списано",
+      "operationType": "expenditure",
+      "regexp": "Spisano (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(Schet|Счет) \\*(?<CARD_CODE>\\d{4}) poluchatel (?<SELLER>.*)\\.\\s+Balans (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}) (?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Поступление переводом",
+      "operationType": "income",
+      "regexp": "(Zachislenie|Postuplenie|Поступление|Зачисление) (?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.\\s\\,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>[A-Za-zА-Яа-я₽]{1,3})\\s+(Karta|Schet|Счет|Карта)(\\s|)\\*(?<CARD_CODE>\\d{4})\\.?[\\W\\s](|(?<NOTES>.*)\\s+)(Balans|Баланс) (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(\\s|)(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я₽]{1,3}) (?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Перевод между счетами",
+      "operationType": "transfer",
+      "regexp": "Списано (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2}))(\\s|)(?<VALUE_CURRENCY>([A-Za-zА-Яа-я]){1,3})\\s+Счет(\\s|)\\*(?<CARD_CODE>\\d{4}) (перевод между счетами\\/картами|внут.перевод|внутренний перевод)\\s+Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3}) (?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Возврат покупки",
+      "operationType": "money_back",
+      "regexp": "Возврат (?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>[A-Za-zА-Яа-я]{1,3})\\s+(Karta|Schet|Счет|Карта)(|\\s)\\*(?<CARD_CODE>\\d{4})(\\s|)(|(?<NOTES>.*)\\s+)(Balans|Баланс) (?<BALANCE>\\d+([\\s\\.,\\W]\\d{3})*([\\.,]\\d{1,2})?)(\\s|)(?<BALANCE_CURRENCY>[A-Za-zА-Яа-я]{1,3}) (?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Внесение наличных Push",
+      "operationType": "from_cash",
+      "regexp": "Внесение\\s+(?<VALUE>\\d{1,3}([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>\\D{1})\\s+(Счет|Карта)\\s?\\*(?<CARD_CODE>\\d{4})(\\s|)(|(?<NOTES>.*))\\s+Баланс\\s+(?<BALANCE>\\d{1,3}([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(\\s|)(?<BALANCE_CURRENCY>\\D{1})\\s+(?<TIME>[\\d\\:]+)[\\s\\S.]*"
+    },
+    {
+      "comment": "Перевод частнику / Списание за / внутренний перевод",
+      "operationType": "expenditure",
+      "regexp": "(Списано|Списание|Перевод)\\s+(?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s+(Счет|Карта)\\s?\\*(?<CARD_CODE>\\d{4})(\\sполучатель|\\sвнутренний перевод)?(\\s+(?<SELLER>[^.]+)\\.?)?\\s+Баланс\\s+(?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1})\\s(?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Зачисление заработной платы, Аванс. Кешбек. Отпускные.  Пособие по нетрудосп. Выплата % по счету",
+      "operationType": "income",
+      "regexp": "(?<NOTES>Зачисление\\sзаработной\\sплаты|Зачисление\\sкешбэка\\sпо\\sпрограмме\\sлояльности|Аванс\\sпо\\sзарплате|Выплата\\s%\\sпо\\sсчету|Пособие\\sпо\\sнетрудосп\\.|Расчет\\sпри\\sувольнении|Кешбэк[^\\d]*?|Зарплата|Отпускные)\\s*(?<VALUE>\\d+(?:\\s\\d{3})*(?:[.,]\\d{1,2})?)(?<VALUE_CURRENCY>[^\\d\\s])\\s+[СC]чет\\s?\\*(?<CARD_CODE>\\d{4})(?:\\sкарта\\s\\*\\d{4})?\\s+Баланс\\s+(?<BALANCE>\\d+(?:\\s\\d{3})*(?:[.,]\\d{1,2})?)(?<BALANCE_CURRENCY>[^\\d\\s])\\s(?<TIME>\\d{1,2}:\\d{2}).*"
+    },
+    {
+      "comment": "Оплата пакета \"Karti+ SMS\"",
+      "operationType": "expenditure",
+      "regexp": "Оплата пакета \\\"(?<SELLER>.*)\\\" (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\; (?<DATE>[\\d\\.]+) Счет \\*(?<CARD_CODE>\\d{4})"
+    },
+    {
+      "comment": "Возврат покупки на карту",
+      "operationType": "money_back",
+      "regexp": "Возврат\\s+на\\s+(?<VALUE>\\d+([\\.\\s,\\W]\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\s+Карта\\s+\\*(?<CARD_CODE>\\d{4})\\s+(?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Оплата СБП Продавец",
+      "operationType": "expenditure",
+      "regexp": "Оплата СБП (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1}) (?<SELLER>.*[^\\.])\\.\\s+Счет \\*(?<CARD_CODE>\\d{4})?\\s+(Баланс|Balans) (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\s?(?<BALANCE_CURRENCY>\\D{1}) (?<TIME>[\\d\\:]+).*"
+    },
+    {
+      "comment": "Покупка, Оплата (по СБП)",
+      "operationType": "expenditure",
+      "regexp": "(Покупка|Оплата)( СБП)? (?<VALUE>\\d+([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)[\\s\\W](?<VALUE_CURRENCY>\\D{1})\\s+(?:(по|со)\\s+)?([Кк]арт[ае]|счета)\\s*[\\*\\•](?<CARD_CODE>\\d{4})\\s+Доступно (?<BALANCE>\\d+([\\s\\.\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?)\\W(?<BALANCE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Поступление на счёт",
+      "operationType": "income",
+      "regexp": "Поступление\\s+(?<VALUE>\\d+(?:\\s\\d{3})*(?:[\\,\\.]\\d{1,2})?)\\s*(?<VALUE_CURRENCY>[₽$€]|[A-Za-zА-Яа-я]{3})?\\s+на счет\\s+[•\\*]?(?<CARD_CODE>\\d{4})[\\s\\S]*?Доступно\\s+(?<BALANCE>\\d+(?:\\s\\d{3})*(?:[\\,\\.]\\d{1,2})?)\\s*(?<BALANCE_CURRENCY>[₽$€]|[A-Za-zА-Яа-я]{3})?"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Оплата СБП со счёта",
+      "input": "Оплата СБП 319 ₽ со счета •8545\nДоступно 4 358,92 ₽",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 319,
+        "valueCurrency": "RUB",
+        "cardCode": "8545",
+        "balance": 4358.92
+      }
+    },
+    {
+      "name": "Оплата по карте",
+      "input": "Оплата 537 ₽ по карте •1221\nДоступно 76,92 ₽",
+      "expect": {
+        "operationType": "expenditure",
+        "value": 537,
+        "valueCurrency": "RUB",
+        "cardCode": "1221",
+        "balance": 76.92
+      }
+    },
+    {
+      "name": "Поступление на счёт",
+      "input": "Поступление 10 000 ₽ на счет •8545\nДоступно 16 714,10 ₽",
+      "expect": {
+        "operationType": "income",
+        "value": 10000,
+        "valueCurrency": "RUB",
+        "cardCode": "8545",
+        "balance": 16714.1
+      }
+    }
+  ]
+}

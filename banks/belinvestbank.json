@@ -1,0 +1,25 @@
+{
+  "bankName": "Белинвестбанк",
+  "senderNumbers": [
+    "Belinvest"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "BANK \\*(?<CARD_CODE>\\d{4})(\\*\\d{4})* (?<TIME>[\\d:]+) (?<NOTES>POPOLNENIE) SUMMA=(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})OST=(?<BALANCE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Оплата/покупка или перевод",
+      "operationType": "expenditure",
+      "regexp": "BANK \\*(?<CARD_CODE>\\d{4})\\s+(?<TIME>[\\d:]+)\\s+(OPLATA|POKUPKA|(?<NOTES>PEREVOD))\\s+SUMMA=(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+OST=(?<BALANCE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\s+TERM=(?<SELLER>.*)"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "BANK \\*(?<CARD_CODE>\\d{4})\\s(?<TIME>[\\d:]+)\\sNALICHNYE\\sSUMMA=(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\sOST=(?<BALANCE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\sTERM=(?<NOTES>.*)"
+    }
+  ],
+  "tests": []
+}

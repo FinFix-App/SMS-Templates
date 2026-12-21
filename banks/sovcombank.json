@@ -1,0 +1,119 @@
+{
+  "bankName": "Совкомбанк",
+  "senderNumbers": [
+    "Sovcombank",
+    "ru.sovcomcard.halva.v1"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "Карта.*\\*(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) списание (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) в (?<SELLER>.*)\\. (Баланс|Доступный.*средств) (?<BALANCE>\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "Карта.*\\*(?<CARD_CODE>\\d{4}) пополнена (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Баланс (?<BALANCE>\\d+(\\.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\."
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(Халва|ХАЛВА) оплата (?<VALUE>\\d+(\\.\\d{1,2})?)(\\s(?<VALUE_CURRENCY>\\D{1})|) ((MD00|)(?<SELLER>.*\\w).*)\\s[Бб]аланс\\s(?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Зачисление процентов",
+      "operationType": "income",
+      "regexp": "Халва\\s\\*(?<CARD_CODE>\\d{4}) (?<NOTES>зачислены % на остаток)(\\sсобственных средств|) (?<VALUE>\\d+(\\s\\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1}).*"
+    },
+    {
+      "comment": "Погашение кредита, списание",
+      "operationType": "expenditure",
+      "regexp": "Халва (погашено|списано) (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\.\\s(http.*|Баланс (?<BALANCE>\\d+(\\.\\d{1,2})?).*)",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Пополнение 2",
+      "operationType": "income",
+      "regexp": "(Халва|ХАЛВА) пополнена (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\.? ([Бб]аланс (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) ((?<BALANCE_CURRENCY>\\D{1}\\..*)|Подробнее.*)|.*)",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Возврат покупки",
+      "operationType": "money_back",
+      "regexp": "Карта \\*(?<CARD_CODE>\\d{4}): возврат (?<VALUE>\\d+(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+); (?<SELLER>.*)\\. Справка:.*"
+    },
+    {
+      "comment": "Оплата/списание с номером карты",
+      "operationType": "expenditure",
+      "regexp": "(Карта|ХАЛВА)\\s\\*(?<CARD_CODE>\\d{4})\\s(оплата|списано)\\s(?<VALUE>\\d+(\\s\\d{3})*(\\.\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3})(\\.|)\\sв\\s((MD00|)(?<SELLER>.*\\w).*)\\s[Бб]аланс(:|)(\\sсвои деньги|)\\s(?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "Карта \\*(?<CARD_CODE>\\d{4}): списание (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}); (?<DATE>[\\d\\.]+); (?<SELLER>.*)\\. Справка:.*"
+    },
+    {
+      "comment": "Зачислены проц. на остаток",
+      "operationType": "income",
+      "regexp": "ХАЛВА (?<NOTES>зачислены % на остаток) (?<VALUE>\\d+([\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "ХАЛВА снято (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\. Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Возврат 2",
+      "operationType": "money_back",
+      "regexp": "ХАЛВА возврат (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1})\\. Баланс (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Начисление бонуса (кешбэк)",
+      "operationType": "income",
+      "regexp": "ХАЛВА пополнена (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. Баланс: свои деньги (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\., (?<NOTES>.*)",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Проценты на остаток собственных средств без номера карты",
+      "operationType": "income",
+      "regexp": "ХАЛВА (?<NOTES>зачислены % на остаток) собственных средств (?<VALUE>\\d+(\\s\\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Перевод от частника",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4})\\s+пополнение\\s+(?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?)\\s+(?<VALUE_CURRENCY>\\D{1})\\.\\s+(?<NOTES>.*)"
+    },
+    {
+      "comment": "Возврат",
+      "operationType": "money_back",
+      "regexp": "ХАЛВА \\*(?<CARD_CODE>\\d{4}) возврат (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. в (?<SELLER>.*)\\,.* Баланс: свои деньги (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\., (?<NOTES>.*)"
+    },
+    {
+      "comment": "Оплата без номера карты",
+      "operationType": "expenditure",
+      "regexp": "ХАЛВА\\sоплата\\s(?<VALUE>\\d+(\\.\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3})\\.\\sв\\s(?<SELLER>.*)\\.\\s[Бб]аланс:\\sсвои\\sденьги\\s(?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Списание без номера карты",
+      "operationType": "expenditure",
+      "regexp": "ХАЛВА\\sсписано\\s(?<VALUE>\\d+(\\.\\d{1,2})?)\\s(?<VALUE_CURRENCY>\\D{3})\\.\\s[Бб]аланс:\\sсвои\\sденьги\\s(?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)\\s(?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "ХАЛВА"
+    },
+    {
+      "comment": "Возврат без номера карты",
+      "operationType": "money_back",
+      "regexp": "ХАЛВА возврат (?<VALUE>\\d+([\\.\\s,]\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\. в (?<SELLER>.*)\\,.* Баланс: свои деньги (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\., (?<NOTES>.*)",
+      "fixedCardCode": "ХАЛВА"
+    }
+  ],
+  "tests": []
+}

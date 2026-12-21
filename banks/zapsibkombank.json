@@ -1,0 +1,15 @@
+{
+  "bankName": "Запсибкомбанк",
+  "senderNumbers": [
+    "ZSKB"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "ZSKB (?<CARD_CODE>\\d{4}) [\\d\\.]+ [\\d:]+ OPLATA (?<SELLER>.*) (?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}), OCTATOK (?<BALANCE>-?\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

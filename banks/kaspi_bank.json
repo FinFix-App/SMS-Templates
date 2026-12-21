@@ -1,0 +1,23 @@
+{
+  "bankName": "Kaspi Bank",
+  "senderNumbers": [
+    "KaspiBank",
+    "KaspiGold",
+    "Kaspi Gold"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Проценты на депозит",
+      "operationType": "income",
+      "regexp": "Kaspi Депозит .\\*{8}(?<CARD_CODE>\\d{3})\\sПроценты: \\+(?<VALUE>\\d+,\\d{2})(?<VALUE_CURRENCY>\\D{3})\\sНа депозите: (?<BALANCE>-?\\d+,\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\sДетали: (?<NOTES>.*)\\s.*"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Покупка: (?<VALUE>\\d+([\\s,.]\\d{3})*([\\,]\\d{1,2})?)(\\s|)(?<VALUE_CURRENCY>\\D{1})\\s+(?<SELLER>.*)\\s+Доступно: (?<BALANCE>\\d+([\\s,]\\d{3})*([\\,]\\d{1,2})?)(\\s|)(?<BALANCE_CURRENCY>\\D{1}).*",
+      "fixedCardCode": "KASPIGOLD"
+    }
+  ],
+  "tests": []
+}

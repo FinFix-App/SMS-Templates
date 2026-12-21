@@ -1,0 +1,17 @@
+{
+  "bankName": "ForteBank",
+  "senderNumbers": [
+    "ForteBank"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka (?<VALUE>\\d+( \\d{3})*(.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*), (?<NOTES>.*), (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+), karta (\\D{3,5})-?(?<CARD_CODE>\\d{4}), ostatok (?<BALANCE>\\d+( \\d{3})*(.\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\D*.*"
+    }
+  ],
+  "tests": []
+}

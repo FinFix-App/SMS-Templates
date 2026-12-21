@@ -1,0 +1,22 @@
+{
+  "bankName": "Система банковского самообслуживания",
+  "senderNumbers": [
+    "SBSIBANK.BY"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Karta \\d\\.(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) (Retail|(CH|SOA) Debit) -?(?<VALUE>\\d+(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*?)( OK)?\\. Dostupno (?<BALANCE>-?\\d+(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "Karta \\d\\.(?<CARD_CODE>\\d{4}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) ATM -?(?<VALUE>\\d+(,\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<NOTES>.*?)( OK)?\\. Dostupno (?<BALANCE>-?\\d+(,\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

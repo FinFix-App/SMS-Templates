@@ -1,0 +1,49 @@
+{
+  "bankName": "Карта Кукуруза",
+  "senderNumbers": [
+    "Z_KYKYRYZA",
+    "KYKYRYZA.RU",
+    "ru.kykyryza"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}); Pokupka: (?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}); Ostatok: (?<BALANCE>\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3}); (?<SELLER>.*); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4});Пополнение:(?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3});Остаток:(?<BALANCE>\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3});(?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+)"
+    },
+    {
+      "comment": "Проценты на остаток",
+      "operationType": "income",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}); Ostatok uvelichen na (?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\. (?<NOTES>Vyplata % po servisu \"Procenty na ostatok\").*"
+    },
+    {
+      "comment": "Перевод",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4}); (?<NOTES>Перевод): (?<VALUE>\\d+\\.\\d{2})(?<VALUE_CURRENCY>\\D{3}); Остаток: (?<BALANCE>\\d+\\.\\d{2})(?<BALANCE_CURRENCY>\\D{3});(?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+)"
+    },
+    {
+      "comment": "Расход",
+      "operationType": "expenditure",
+      "regexp": "\\-(?<VALUE>\\d+( \\d{3})*(\\.\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s((?<SELLER>.*)\\.\\s|)Остаток (?<BALANCE>\\d+( \\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}). Карта \\*(?<CARD_CODE>\\d{4})"
+    },
+    {
+      "comment": "Пополнение Push",
+      "operationType": "income",
+      "regexp": "\\+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+Пополнение. Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. Карта \\*(?<CARD_CODE>\\d{4}).*"
+    },
+    {
+      "comment": "Отмена покупки",
+      "operationType": "money_back",
+      "regexp": "\\+(?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3})\\s+(?<NOTES>Отмена покупки) в (?<SELLER>.*)\\. Остаток (?<BALANCE>\\d+([\\s\\.,]\\d{3})*([\\.,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3})\\. Карта \\*(?<CARD_CODE>\\d{4}).*"
+    }
+  ],
+  "tests": []
+}

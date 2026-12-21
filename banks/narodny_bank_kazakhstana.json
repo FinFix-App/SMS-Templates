@@ -1,0 +1,17 @@
+{
+  "bankName": "Народный банк Казахстана",
+  "senderNumbers": [
+    "5959"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\D+?(?<CARD_CODE>\\d{4}) Pokupka\\. (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<SELLER>.*); (?<DATE>[\\d\\.]+)\\s+(?<TIME>[\\d:]+)\\. Ostatok: (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

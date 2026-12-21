@@ -1,0 +1,25 @@
+{
+  "bankName": "Московский Индустриальный Банк",
+  "senderNumbers": [
+    "MInB"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Зачисление на счет",
+      "operationType": "income",
+      "regexp": "Zachislenie na schet \\d{5}\\*{3}(?<CARD_CODE>\\d{3})\\sData:.*\\sSumma: (?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\s.*\\sDostupno: (?<BALANCE>\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(Predavtorizaciia|Pokupka tovara/uslugi)\\sData:.*\\sKarta: \\*{4}(?<CARD_CODE>\\d{4})\\sSumma: (?<VALUE>\\d+.\\d{2})(?<VALUE_CURRENCY>\\D{3})\\s(?<NOTES2>Komissiia): (?<VALUE2>\\d+.\\d{2}).*\\s(Dostupno: (?<BALANCE>\\d+.\\d{2})(?<BALANCE_CURRENCY>\\D{3})\\s)?Terminal: (\\d+,)?,?(?<SELLER>.*)"
+    },
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "Pokupka\\s+Summa (?<VALUE>\\d+([\\s,\\.]\\d{3})*([\\.]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\s+(?<SELLER>.*)\\s+([\\d\\/]+) ([\\d\\:]+) karta \\*(?<CARD_CODE>\\d{4})\\s+Ostatok (?<BALANCE>\\d+([\\s,]\\d{3})*(.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

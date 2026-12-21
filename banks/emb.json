@@ -1,0 +1,15 @@
+{
+  "bankName": "Екатеринбургский Муниципальный Банк",
+  "senderNumbers": [
+    "EMB"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Списание",
+      "operationType": "expenditure",
+      "regexp": "(?<CARD_TYPE>\\D{3,5})-?(?<CARD_CODE>\\d{4}) Списание (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{1})\\. Баланс (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{1}).*"
+    }
+  ],
+  "tests": []
+}

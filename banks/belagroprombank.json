@@ -1,0 +1,28 @@
+{
+  "bankName": "Белагропромбанк",
+  "senderNumbers": [
+    "1277",
+    "BelAPB"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "OPLATA (?<VALUE>\\d*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4}) DATA (?<DATE>[\\d.]+) (?<TIME>[\\d\\:]+)\\s+(?<SELLER>.*)\\s+OSTATOK (?<BALANCE>-?\\d*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    },
+    {
+      "comment": "Зачисление",
+      "operationType": "income",
+      "regexp": "ZACHISLENIE (?<VALUE>\\d*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4})"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "NALICHNYE (?<VALUE>\\d*(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}) KARTA #(?<CARD_CODE>\\d{4}) DATA (?<DATE>[\\d.]+) (?<TIME>[\\d\\:]+)\\s+(?<NOTES>.*)\\s+OSTATOK (?<BALANCE>-?\\d*(\\.\\d{2})?) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

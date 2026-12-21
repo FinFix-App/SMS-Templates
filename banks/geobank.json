@@ -1,0 +1,17 @@
+{
+  "bankName": "Геобанк",
+  "senderNumbers": [
+    "GEOBANK"
+  ],
+  "dateFormats": [
+    "dd.MM.yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Платеж",
+      "operationType": "expenditure",
+      "regexp": ".*\\*(?<CARD_CODE>\\d{4}) SUM: -(?<VALUE>\\d+(,\\d{3})*\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}); (?<SELLER>.*); (?<DATE>[\\d\\.]+) (?<TIME>[\\d:]+).*LIM: (?<BALANCE>-?\\d+(,\\d{3})*\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3})"
+    }
+  ],
+  "tests": []
+}

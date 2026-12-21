@@ -1,0 +1,54 @@
+name: Новый или обновлённый шаблон SMS/Push
+description: Предложить поддержку нового банка или исправление изменившегося формата уведомлений для FinFix
+title: "[Шаблон] "
+labels: ["template"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Перед отправкой проверьте приватность
+        **Не публикуйте реальные суммы, остатки, номера карт, телефоны и ФИО!**
+        Замените цифры карт на `1234`, суммы на `100,50`, остаток на `5 000,00`, а имена на `Имя Ф.` (в приложении FinFix кнопка «Поделиться» делает обезличивание автоматически).
+  - type: input
+    id: bank
+    attributes:
+      label: Название банка
+      placeholder: "Например: Банк ВТБ"
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: Отправитель (СМС-номер или package name приложения Push)
+      placeholder: "Например: 900 или ru.vtb24.mobilebanking.android"
+    validations:
+      required: true
+  - type: dropdown
+    id: op_type
+    attributes:
+      label: Тип операции
+      options:
+        - expenditure (Расход)
+        - income (Доход)
+        - transfer (Перевод)
+        - to_cash (Снятие наличных)
+        - from_cash (Внесение наличных)
+        - money_back (Возврат)
+        - ignore (Игнорировать / ложное срабатывание)
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Обезличенный пример сообщения
+      description: Сохраните точные пробелы, переносы строк и знаки препинания.
+      placeholder: "Оплата 537 ₽ по карте •1234\nДоступно 1 234,56 ₽"
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Готовый JSON шаблона (если уже проверили в приложении FinFix)
+      render: json
+    validations:
+      required: false

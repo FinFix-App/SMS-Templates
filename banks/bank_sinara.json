@@ -1,0 +1,38 @@
+{
+  "bankName": "Банк Синара",
+  "senderNumbers": [
+    "BANK-SINARA"
+  ],
+  "dateFormats": [
+    "dd/MM/yyyy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Оплата",
+      "operationType": "expenditure",
+      "regexp": "(Карта|Karta) (?<CARD_CODE>\\d{4}) (оплата|oplata) (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<SELLER>.*) (?<DATE>[\\d\\/]+) (Остаток|Ostatok|Доступно|Dostupno) (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Зачислено",
+      "operationType": "income",
+      "regexp": "(Карта|Karta) (?<CARD_CODE>\\d{4}) zachisleno (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) ([\\d\\/]+) (Остаток|Ostatok|Доступно|Dostupno) (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Перевод SPB",
+      "operationType": "expenditure",
+      "regexp": "Schet (?<CARD_CODE>\\d{4}) spisano (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) perevod \\(SBP\\) (?<SELLER>.*)\\, ostatok (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*"
+    },
+    {
+      "comment": "Переведено в адрес",
+      "operationType": "expenditure",
+      "regexp": "Perevedeno (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) v adres (?<SELLER>.*)\\, ostatok (?<BALANCE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<BALANCE_CURRENCY>\\D{3}).*",
+      "fixedCardCode": "BANK-SINARA"
+    },
+    {
+      "comment": "Кешбек",
+      "operationType": "income",
+      "regexp": "Schet \\*\\*\\*\\*(?<CARD_CODE>\\d{4}) zachisleno (?<VALUE>\\d*([\\.\\s\\,\\W]\\d{3})*([\\.\\,]\\d{1,2})?) (?<VALUE_CURRENCY>\\D{3}) ([\\d\\.]+) (?<NOTES>.*)"
+    }
+  ],
+  "tests": []
+}

@@ -1,0 +1,20 @@
+{
+  "bankName": "СМП-Банк",
+  "senderNumbers": [
+    "SMP_BANK"
+  ],
+  "dateFormats": [],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "\\*(?<CARD_CODE>\\d{4})\\sПокупка\\s(?<VALUE>\\d+(\\.\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3})\\.\\s(?<SELLER>.*)\\.\\sБаланс:\\s(?<BALANCE>-?\\d+(\\.\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3})\\."
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "([\\d\\:]+) \\*(?<CARD_CODE>\\d{4}) Пополнение (?<VALUE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<VALUE_CURRENCY>\\D{3}). Баланс: (?<BALANCE>\\d+(\\s\\d{3})*([\\.,]\\d{1,2})?)(?<BALANCE_CURRENCY>\\D{3}).*"
+    }
+  ],
+  "tests": []
+}

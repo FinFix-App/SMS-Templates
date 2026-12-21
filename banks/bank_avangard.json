@@ -1,0 +1,27 @@
+{
+  "bankName": "Банк Авангард",
+  "senderNumbers": [
+    "Avangard"
+  ],
+  "dateFormats": [
+    "dd.MM.yy"
+  ],
+  "smsPatterns": [
+    {
+      "comment": "Покупка",
+      "operationType": "expenditure",
+      "regexp": "(POKUPKA|PEREVOD) (?<SELLER>.*) (?<VALUE>\\d+(\\.\\d{2})?) (?<VALUE_CURRENCY>\\D{3}),? (CARD\\*|#\\*)(?<CARD_CODE>\\d{4,5}) .*BAL (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) END"
+    },
+    {
+      "comment": "Пополнение",
+      "operationType": "income",
+      "regexp": "(?<NOTES>POPOLN BEZNAL .*) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}) #\\*\\d(?<CARD_CODE>\\d{4}) BAL (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) END"
+    },
+    {
+      "comment": "Снятие наличных",
+      "operationType": "to_cash",
+      "regexp": "(?<NOTES>CASH ATM.*) (?<VALUE>\\d+\\.\\d{2}) (?<VALUE_CURRENCY>\\D{3}), CARD\\*(?<CARD_CODE>\\d{4}).*BAL (?<BALANCE>-?\\d+\\.\\d{2}) (?<BALANCE_CURRENCY>\\D{3}) (?<DATE>[\\d\\.]+) (?<TIME>[\\d\\:]+) END"
+    }
+  ],
+  "tests": []
+}
